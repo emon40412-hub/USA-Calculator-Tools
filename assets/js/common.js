@@ -273,26 +273,58 @@
     cta: "Visit Partner Offer",
   };
 
+  const NATIVE_AD_UNIT = {
+    containerId: "container-c54840f0060457f7a9a66b392ac69ee6",
+    scriptSrc: "https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6",
+  };
+
   function renderSponsoredBanner() {
-    if (!document.body.dataset.calc || document.getElementById("sponsored-slot")) {
+    if (!document.body.dataset.calc) {
       return;
     }
     const mainEl = document.querySelector("main.container");
     if (!mainEl) return;
 
-    const aside = document.createElement("aside");
-    aside.id = "sponsored-slot";
-    aside.className = "sponsored-card";
-    aside.setAttribute("aria-label", "Sponsored partner offer");
-    aside.innerHTML = `
-      <div class="sponsored-meta">
-        <span class="sponsored-badge">${SPONSORED_PARTNER.badge}</span>
-        <h3>${SPONSORED_PARTNER.title}</h3>
-        <p>${SPONSORED_PARTNER.description}</p>
-      </div>
-      <a class="btn btn-primary" href="${SPONSORED_PARTNER.url}" rel="sponsored noopener noreferrer">${SPONSORED_PARTNER.cta} &rarr;</a>
-    `;
-    mainEl.appendChild(aside);
+    if (!document.getElementById(NATIVE_AD_UNIT.containerId)) {
+      const nativeSlot = document.createElement("aside");
+      nativeSlot.id = "native-ad-slot";
+      nativeSlot.className = "native-ad-slot";
+      nativeSlot.setAttribute("aria-label", "Sponsored advertisement");
+
+      const badge = document.createElement("span");
+      badge.className = "sponsored-badge";
+      badge.textContent = "Sponsored";
+
+      const container = document.createElement("div");
+      container.id = NATIVE_AD_UNIT.containerId;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.setAttribute("fetchpriority", "high");
+      script.setAttribute("data-cfasync", "false");
+      script.src = NATIVE_AD_UNIT.scriptSrc;
+
+      nativeSlot.appendChild(badge);
+      nativeSlot.appendChild(container);
+      nativeSlot.appendChild(script);
+      mainEl.appendChild(nativeSlot);
+    }
+
+    if (!document.getElementById("sponsored-slot")) {
+      const aside = document.createElement("aside");
+      aside.id = "sponsored-slot";
+      aside.className = "sponsored-card";
+      aside.setAttribute("aria-label", "Sponsored partner offer");
+      aside.innerHTML = `
+        <div class="sponsored-meta">
+          <span class="sponsored-badge">${SPONSORED_PARTNER.badge}</span>
+          <h3>${SPONSORED_PARTNER.title}</h3>
+          <p>${SPONSORED_PARTNER.description}</p>
+        </div>
+        <a class="btn btn-primary" href="${SPONSORED_PARTNER.url}" rel="sponsored noopener noreferrer">${SPONSORED_PARTNER.cta} &rarr;</a>
+      `;
+      mainEl.appendChild(aside);
+    }
   }
 
   function applyTheme(theme) {

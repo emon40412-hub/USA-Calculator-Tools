@@ -963,6 +963,16 @@ th {
   color: var(--muted);
 }
 
+.native-ad-slot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-top: 1.35rem;
+  box-shadow: var(--shadow);
+  min-height: 90px;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
