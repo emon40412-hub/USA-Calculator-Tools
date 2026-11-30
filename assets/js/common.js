@@ -41,11 +41,34 @@
     if (el) el.textContent = text;
   }
 
-  function copySummary(text, buttonEl) {
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (typeof document === "undefined" || !message) return;
+    let toast = document.getElementById("quickcalc-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "quickcalc-toast";
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("visible");
+    }, 2200);
+  }
+
+  function copySummary(text, buttonEl, toastMessage) {
     if (!text) return;
     const showCopied = () => {
+      showToast(toastMessage || "Copied to clipboard!");
       if (!buttonEl) return;
-      const original = buttonEl.textContent;
+      const original = buttonEl.dataset.origLabel || buttonEl.textContent;
+      buttonEl.dataset.origLabel = original;
       buttonEl.textContent = "Copied!";
       setTimeout(() => {
         buttonEl.textContent = original;
@@ -53,8 +76,47 @@
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+      navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+    } else {
+      fallbackCopy(text, showCopied);
     }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      onSuccess();
+    } catch (_) {}
+  }
+
+  function exportCSV(filename, headers, rows) {
+    if (typeof document === "undefined" || !Array.isArray(rows) || rows.length === 0) return;
+    const escapeCell = (val) => {
+      const str = String(val === undefined || val === null ? "" : val);
+      return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    };
+    const csvLines = [headers.map(escapeCell).join(",")];
+    rows.forEach((row) => {
+      csvLines.push(row.map(escapeCell).join(","));
+    });
+    const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename || "quickcalc-export.csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Exported ${link.download}`);
   }
 
   /**
@@ -177,12 +239,38 @@
   }
 
   /**
-   * Wire inputs, two-way synced range sliders, preset buttons, reset, and copy.
+   * Wire inputs, two-way synced range sliders, URL sharing, comparison snapshots, reset, and copy.
    */
-  function bindCalculator({ inputIds, defaults, resetBtnId, copyBtnId, onRender }) {
+  function bindCalculator({
+    inputIds,
+    defaults,
+    resetBtnId,
+    copyBtnId,
+    onRender,
+    getSnapshot,
+    getCsvData,
+    csvFilename,
+  }) {
     let latestSummary = "";
+    let pinnedSnapshot = null;
     const presetBtns = Array.from(document.querySelectorAll("[data-preset-target][data-preset-value]"));
     const syncSliders = Array.from(document.querySelectorAll("input[type='range'][data-sync]"));
+
+    // Restore any matching inputs passed via URL query parameters for shareable calculations
+    try {
+      const params = new URLSearchParams(window.location.search);
+      inputIds.forEach((id) => {
+        if (!params.has(id)) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        const raw = params.get(id);
+        if (el.type === "checkbox") {
+          el.checked = raw === "1" || raw === "true";
+        } else if (raw !== null && raw !== "") {
+          el.value = raw;
+        }
+      });
+    } catch (_) {}
 
     const syncSlidersFromInputs = () => {
       syncSliders.forEach((slider) => {
@@ -205,10 +293,78 @@
       });
     };
 
+    const buildShareUrl = () => {
+      const url = new URL(window.location.href);
+      const params = new URLSearchParams();
+      inputIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        params.set(id, el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value);
+      });
+      url.search = params.toString();
+      return url.toString();
+    };
+
+    const renderComparePanel = () => {
+      const existing = document.getElementById("compare-snapshot-panel");
+      if (!pinnedSnapshot || !getSnapshot) {
+        if (existing) existing.remove();
+        return;
+      }
+      const live = getSnapshot();
+      if (!live) return;
+
+      let panel = existing;
+      if (!panel) {
+        const resultPanel = document.querySelector(".calc-layout section[aria-live='polite']") || document.querySelector("section[aria-live='polite']");
+        if (!resultPanel) return;
+        panel = document.createElement("div");
+        panel.id = "compare-snapshot-panel";
+        panel.className = "compare-panel";
+        resultPanel.appendChild(panel);
+      }
+
+      const diff = live.numericValue - pinnedSnapshot.numericValue;
+      const absDiff = Math.abs(diff);
+      const diffPrefix = diff > 0 ? "+" : diff < 0 ? "-" : "";
+      const diffFormatted = live.isCurrency === false
+        ? `${diffPrefix}${formatNumber(absDiff, 2)}${live.unit || ""}`
+        : `${diffPrefix}${formatUSD(absDiff)}${live.unit || ""}`;
+
+      panel.innerHTML = `
+        <div class="compare-header">
+          <h3>Side-by-Side Scenario Comparison</h3>
+          <button type="button" class="preset-btn" id="clear-compare-btn">Clear</button>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="c-label">Scenario A (Pinned)</div>
+            <div class="c-main">${pinnedSnapshot.primary}</div>
+            <div class="c-sub">${pinnedSnapshot.detail}</div>
+          </div>
+          <div class="compare-col">
+            <div class="c-label">Scenario B (Live)</div>
+            <div class="c-main">${live.primary}</div>
+            <div class="c-sub">${live.detail}</div>
+          </div>
+        </div>
+        <div class="compare-delta">Difference (Live vs. Pinned): <strong>${diffFormatted}</strong></div>
+      `;
+
+      const clearBtn = document.getElementById("clear-compare-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          pinnedSnapshot = null;
+          renderComparePanel();
+        });
+      }
+    };
+
     const runRender = () => {
       syncSlidersFromInputs();
       syncPresetHighlights();
       latestSummary = onRender() || "";
+      renderComparePanel();
     };
 
     inputIds.forEach((id) => {
@@ -236,28 +392,80 @@
       });
     });
 
-    if (resetBtnId && defaults) {
-      const resetBtn = document.getElementById(resetBtnId);
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          Object.entries(defaults).forEach(([id, val]) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            if (el.type === "checkbox") {
-              el.checked = Boolean(val);
-            } else {
-              el.value = String(val);
-            }
-          });
-          runRender();
+    const resetBtn = resetBtnId ? document.getElementById(resetBtnId) : null;
+    if (resetBtn && defaults) {
+      resetBtn.addEventListener("click", () => {
+        Object.entries(defaults).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === "checkbox") {
+            el.checked = Boolean(val);
+          } else {
+            el.value = String(val);
+          }
         });
-      }
+        runRender();
+        showToast("Reset to defaults");
+      });
     }
 
-    if (copyBtnId) {
-      const copyBtn = document.getElementById(copyBtnId);
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => copySummary(latestSummary, copyBtn));
+    const copyBtn = copyBtnId ? document.getElementById(copyBtnId) : null;
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copySummary(latestSummary, copyBtn, "Summary copied to clipboard!"));
+    }
+
+    // Auto-wire Share, Pin Compare, Print, and CSV buttons inside the calculator action bar
+    const actionRow = (copyBtn && copyBtn.closest(".action-row")) || (resetBtn && resetBtn.closest(".action-row"));
+    if (actionRow) {
+      if (!document.getElementById("share-btn")) {
+        const shareBtn = document.createElement("button");
+        shareBtn.id = "share-btn";
+        shareBtn.type = "button";
+        shareBtn.className = "btn btn-secondary";
+        shareBtn.textContent = "Share Link";
+        shareBtn.addEventListener("click", () => copySummary(buildShareUrl(), shareBtn, "Shareable calculation link copied!"));
+        actionRow.appendChild(shareBtn);
+      }
+
+      if (getSnapshot && !document.getElementById("compare-btn")) {
+        const compareBtn = document.createElement("button");
+        compareBtn.id = "compare-btn";
+        compareBtn.type = "button";
+        compareBtn.className = "btn btn-secondary";
+        compareBtn.textContent = "Pin Compare";
+        compareBtn.addEventListener("click", () => {
+          pinnedSnapshot = getSnapshot();
+          renderComparePanel();
+          showToast("Scenario A pinned! Adjust inputs to compare.");
+        });
+        actionRow.appendChild(compareBtn);
+      }
+
+      if (getCsvData && !document.getElementById("csv-btn")) {
+        const csvBtn = document.createElement("button");
+        csvBtn.id = "csv-btn";
+        csvBtn.type = "button";
+        csvBtn.className = "btn btn-secondary";
+        csvBtn.textContent = "Export CSV";
+        csvBtn.addEventListener("click", () => {
+          const data = getCsvData();
+          if (data && data.rows && data.rows.length) {
+            exportCSV(csvFilename || "quickcalc-schedule.csv", data.headers, data.rows);
+          }
+        });
+        actionRow.appendChild(csvBtn);
+      }
+
+      if (!document.getElementById("print-btn")) {
+        const printBtn = document.createElement("button");
+        printBtn.id = "print-btn";
+        printBtn.type = "button";
+        printBtn.className = "btn btn-secondary";
+        printBtn.textContent = "Print / PDF";
+        printBtn.addEventListener("click", () => {
+          if (typeof window.print === "function") window.print();
+        });
+        actionRow.appendChild(printBtn);
       }
     }
 
@@ -370,6 +578,14 @@
     }
 
     renderSponsoredBanner();
+
+    if (
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator &&
+      window.location.protocol !== "file:"
+    ) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   }
 
   if (typeof document !== "undefined") {
@@ -382,7 +598,9 @@
     formatNumber,
     readNumber,
     setText,
+    showToast,
     copySummary,
+    exportCSV,
     renderDonutChart,
     renderGrowthChart,
     bindCalculator,

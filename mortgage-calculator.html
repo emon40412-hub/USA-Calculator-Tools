@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.S. Mortgage Calculator (PITI, PMI &amp; Amortization) — QuickCalc US</title>
+  <meta name="description" content="Calculate your monthly U.S. mortgage payment including Principal, Interest, Property Taxes, Homeowners Insurance, PMI, and HOA—plus compare 15, 20, and 30-year loans with CSV amortization export.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="U.S. Mortgage Calculator (PITI, PMI &amp; Amortization) — QuickCalc US">
+  <meta property="og:description" content="Estimate full monthly home ownership costs (PITI + PMI + HOA), compare 15 vs. 30-year terms, and export your amortization schedule.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/mortgage-calculator.html">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US Mortgage and Amortization Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="U.S. Mortgage Calculator (PITI, PMI &amp; Amortization) — QuickCalc US">
+  <meta name="twitter:description" content="Estimate full monthly mortgage payments with taxes, insurance, PMI, and year-by-year amortization.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/mortgage-calculator.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "U.S. Mortgage Payment and Amortization Calculator",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/mortgage-calculator.html",
+    "description": "Free U.S. home mortgage calculator covering PITI, PMI, HOA dues, 15/20/30-year comparisons, and CSV amortization schedules.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "Mortgage Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/mortgage-calculator.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does PITI stand for in a U.S. mortgage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PITI stands for Principal, Interest, Taxes (property taxes), and Insurance (homeowners insurance)—the four core components of a monthly escrow mortgage payment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Private Mortgage Insurance (PMI) required?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Conventional U.S. mortgages typically require PMI when your down payment is under 20% (loan-to-value above 80%). Once equity reaches 20%–22%, PMI can usually be removed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a 15-year vs. 30-year mortgage save?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 15-year mortgage has a higher monthly payment than a 30-year loan, but often cuts total lifetime interest paid by more than 50%."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="mortgage-calculator">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html" aria-current="page">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Mortgage Calculator</div>
+    <h1 class="page-title">U.S. Mortgage Calculator (PITI, PMI &amp; Amortization)</h1>
+    <p class="page-lead">Estimate your complete monthly housing payment—including Principal, Interest, Property Tax, Insurance, PMI, and HOA dues—plus compare 15, 20, and 30-year loans.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Mortgage inputs">
+        <h2>Home Price &amp; Loan Terms</h2>
+        <div class="field-group">
+          <label for="homePrice">Home Purchase Price ($ USD)</label>
+          <input id="homePrice" type="number" min="0" step="5000" value="420000">
+          <input type="range" data-sync="homePrice" min="100000" max="1500000" step="5000" value="420000" aria-label="Home price slider">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="downPaymentPct">Down Payment (%)</label>
+            <input id="downPaymentPct" type="number" min="0" max="90" step="1" value="20">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset-target="downPaymentPct" data-preset-value="5">5%</button>
+              <button class="preset-btn" type="button" data-preset-target="downPaymentPct" data-preset-value="10">10%</button>
+              <button class="preset-btn active" type="button" data-preset-target="downPaymentPct" data-preset-value="20">20%</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="interestRatePct">Interest Rate (APR %)</label>
+            <input id="interestRatePct" type="number" min="0" max="20" step="0.1" value="6.5">
+            <input type="range" data-sync="interestRatePct" min="2" max="12" step="0.1" value="6.5" aria-label="Interest rate slider">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="termYears">Loan Term</label>
+            <select id="termYears">
+              <option value="15">15 Years Fixed</option>
+              <option value="20">20 Years Fixed</option>
+              <option value="30" selected>30 Years Fixed</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="propertyTaxAnnual">Property Tax ($/yr)</label>
+            <input id="propertyTaxAnnual" type="number" min="0" step="100" value="4800">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="homeInsuranceAnnual">Home Insurance ($/yr)</label>
+            <input id="homeInsuranceAnnual" type="number" min="0" step="100" value="1600">
+          </div>
+          <div class="field-group">
+            <label for="hoaMonthly">Monthly HOA Dues ($)</label>
+            <input id="hoaMonthly" type="number" min="0" step="25" value="0">
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Monthly mortgage summary">
+        <h2>Estimated Monthly Payment (PITI)</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Total Monthly Mortgage Payment</div>
+          <div id="out-total-monthly" class="highlight-value">$2,657.76/mo</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="label">Principal &amp; Interest</div><div id="out-pi" class="value">$2,124.43</div></div>
+          <div class="stat-box"><div class="label">Mortgage Loan Amount</div><div id="out-loan-amount" class="value">$336,000.00</div></div>
+          <div class="stat-box"><div class="label">Down Payment / LTV</div><div id="out-down-dollar" class="value">$84,000.00 (80.0% LTV)</div></div>
+          <div class="stat-box"><div class="label">Tax &amp; Insurance / mo</div><div id="out-tax-ins" class="value">$533.33</div></div>
+          <div class="stat-box"><div class="label">PMI &amp; HOA / mo</div><div id="out-pmi-hoa" class="value">$0.00</div></div>
+          <div class="stat-box"><div class="label">Total Lifetime Interest</div><div id="out-total-interest" class="value">$428,793.56</div></div>
+        </div>
+
+        <div id="donut-chart" class="chart-box"></div>
+
+        <div class="table-toolbar">
+          <h3>15-Year vs. 20-Year vs. 30-Year Comparison</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan Term</th>
+                <th>P&amp;I Only</th>
+                <th>Total Monthly (PITI)</th>
+                <th>Total Interest</th>
+              </tr>
+            </thead>
+            <tbody id="mortgage-comparison-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside id="native-ad-slot" class="native-ad-slot" aria-label="Sponsored advertisement">
+      <span class="sponsored-badge">Sponsored</span>
+      <div id="container-c54840f0060457f7a9a66b392ac69ee6"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6"></script>
+    </aside>
+
+    <section class="content-section">
+      <h2>Annual Amortization Schedule</h2>
+      <p>Track how much of your annual payment goes toward building equity (Principal) versus borrowing cost (Interest) each year. Click <strong>Export CSV</strong> above to download this full schedule.</p>
+      <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Principal Paid</th>
+              <th>Interest Paid</th>
+              <th>Remaining Balance</th>
+            </tr>
+          </thead>
+          <tbody id="mortgage-schedule-body"></tbody>
+        </table>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the 28/36 mortgage affordability rule?</h3>
+        <p>Many U.S. lenders look for your total monthly housing cost (PITI + HOA) to stay at or below <strong>28%</strong> of gross monthly income, and total monthly debt obligations (housing + car + student loans) at or below <strong>36%</strong>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does putting less than 20% down affect my payment?</h3>
+        <p>Putting 5% or 10% down lowers upfront cash needed, but increases your loan balance and adds Private Mortgage Insurance (estimated here at ~0.55%/yr of loan principal) until you reach 20% home equity.</p>
+      </div>
+      <div class="disclaimer">
+        Monthly PMI is estimated at 0.55% annually when down payment is under 20%; actual lender PMI depends on credit score, loan type (Conventional vs. FHA), and LTV.
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="rent-affordability.html">Rent vs. Buy Budget Check</a>
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Pay Calculator</a>
+        <a class="btn btn-secondary" href="debt-payoff.html">Debt Payoff Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — Mortgage Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
+</body>
+</html>

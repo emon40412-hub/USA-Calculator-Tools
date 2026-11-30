@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>401(k) Retirement Calculator (2026 IRS Limits &amp; Match) — QuickCalc US</title>
+  <meta name="description" content="Project your 401(k) retirement balance with employer matching, 2026 IRS contribution caps ($24,500 / $32,500 catch-up), interactive growth chart, 4% safe drawdown, and CSV export.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="401(k) Retirement Calculator (2026 IRS Limits &amp; Match) — QuickCalc US">
+  <meta property="og:description" content="Forecast your U.S. 401(k) balance, employer match growth, and 4% monthly retirement income.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/401k-retirement.html">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US 401(k) Retirement Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="401(k) Retirement Calculator (2026 IRS Limits &amp; Match) — QuickCalc US">
+  <meta name="twitter:description" content="Calculate your 401(k) nest egg, employer match, and 4% rule retirement income.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/401k-retirement.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "401(k) Retirement and Employer Match Calculator",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/401k-retirement.html",
+    "description": "Free 401(k) retirement savings calculator factoring in 2026 IRS contribution limits, employer match, compound growth, and 4% rule income.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "401(k) Retirement Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/401k-retirement.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the 2026 IRS 401(k) contribution limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 2026, the IRS employee 401(k) elective deferral limit is $24,500. Workers age 50+ can contribute an additional $8,000 catch-up ($32,500 total), and ages 60–63 qualify for an enhanced $11,250 catch-up ($35,750 total)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 4% retirement withdrawal rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 4% rule suggests withdrawing 4% of your retirement portfolio in year one (adjusted for inflation thereafter) as a baseline guide for a 30-year retirement."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="401k-retirement">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html" aria-current="page">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; 401(k) Retirement Calculator</div>
+    <h1 class="page-title">401(k) Retirement &amp; Employer Match Calculator</h1>
+    <p class="page-lead">See how your salary deferral, free employer match, and compound market returns grow into retirement income—respecting 2026 IRS 401(k) contribution caps.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="401k plan inputs">
+        <h2>Your 401(k) Plan</h2>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="currentAge">Current Age</label>
+            <input id="currentAge" type="number" min="18" max="75" step="1" value="30">
+          </div>
+          <div class="field-group">
+            <label for="retirementAge">Target Retirement Age</label>
+            <input id="retirementAge" type="number" min="30" max="85" step="1" value="65">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="currentBalance">Current 401(k) Balance ($)</label>
+            <input id="currentBalance" type="number" min="0" step="1000" value="25000">
+          </div>
+          <div class="field-group">
+            <label for="annualSalary">Annual Gross Salary ($)</label>
+            <input id="annualSalary" type="number" min="0" step="1000" value="80000">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="contributionPct">Your Contribution (%)</label>
+            <input id="contributionPct" type="number" min="0" max="100" step="0.5" value="8">
+            <input type="range" data-sync="contributionPct" min="0" max="30" step="0.5" value="8" aria-label="Employee 401k contribution slider">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset-target="contributionPct" data-preset-value="6">6%</button>
+              <button class="preset-btn active" type="button" data-preset-target="contributionPct" data-preset-value="8">8%</button>
+              <button class="preset-btn" type="button" data-preset-target="contributionPct" data-preset-value="12">12%</button>
+              <button class="preset-btn" type="button" data-preset-target="contributionPct" data-preset-value="15">15%</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="employerMatchPct">Employer Match (% of Salary)</label>
+            <input id="employerMatchPct" type="number" min="0" max="20" step="0.5" value="4">
+            <div class="hint">Free money added by your employer.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="annualReturnPct">Expected Annual Return (%)</label>
+          <input id="annualReturnPct" type="number" min="0" max="20" step="0.2" value="7">
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="401k projections">
+        <h2>Projected Retirement Balance</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Estimated Balance at Retirement</div>
+          <div id="out-401k-balance" class="highlight-value">$1,599,510.17</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="label">4% Rule Monthly Income</div><div id="out-401k-monthly-draw" class="value">$5,331.70/mo</div></div>
+          <div class="stat-box"><div class="label">Total Added Per Year</div><div id="out-401k-annual-contrib" class="value">$9,600.00/yr</div></div>
+          <div class="stat-box"><div class="label">Your Total Contributions</div><div id="out-401k-employee" class="value">$249,000.00</div></div>
+          <div class="stat-box"><div class="label">Total Employer Match</div><div id="out-401k-match" class="value">$112,000.00</div></div>
+          <div class="stat-box"><div class="label">Compound Market Growth</div><div id="out-401k-growth" class="value">$1,238,510.17</div></div>
+        </div>
+
+        <div id="growth-chart" class="chart-box"></div>
+        <div id="donut-chart" class="chart-box"></div>
+      </section>
+    </div>
+
+    <aside id="native-ad-slot" class="native-ad-slot" aria-label="Sponsored advertisement">
+      <span class="sponsored-badge">Sponsored</span>
+      <div id="container-c54840f0060457f7a9a66b392ac69ee6"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6"></script>
+    </aside>
+
+    <section class="content-section">
+      <h2>2026 IRS 401(k) Contribution Limits &amp; Year-by-Year Schedule</h2>
+      <p>For tax year 2026, employee deferrals are capped at <strong>$24,500</strong> (under age 50), <strong>$32,500</strong> for ages 50–59 &amp; 64+, and <strong>$35,750</strong> for ages 60–63 (with a $72,000 combined employee + employer cap). Always contribute at least enough to earn 100% of your employer match.</p>
+
+      <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Age / Year</th>
+              <th>Total Contributions</th>
+              <th>Investment Growth</th>
+              <th>Ending Balance</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-401k-body"></tbody>
+        </table>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why does employer matching matter so much?</h3>
+        <p>An employer match (such as 100% of your first 4% saved) is an immediate 100% return on that portion of your paycheck before market compounding even begins.</p>
+      </div>
+      <div class="disclaimer">
+        Projections assume steady annual contributions and a constant nominal return rate. Real investment returns fluctuate and future withdrawals from Traditional 401(k) accounts are subject to ordinary income tax.
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="compound-interest.html">Compound Savings Calculator</a>
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Pay &amp; 401(k) Impact</a>
+        <a class="btn btn-secondary" href="debt-payoff.html">Debt Payoff Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — 401(k) Retirement Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
+</body>
+</html>

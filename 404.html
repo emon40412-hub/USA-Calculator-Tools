@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found — QuickCalc US</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f766e">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
@@ -17,47 +22,90 @@
         <span class="brand-badge">US</span>
       </a>
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="index.html">All Tools</a>
-        <a href="hourly-to-salary.html">Hourly to Salary</a>
-        <a href="freelance-rate.html">Freelance Rate</a>
-        <a href="tip-calculator.html">Tip Split</a>
-        <a href="compound-interest.html">Compound Interest</a>
-        <a href="percentage-calculator.html">Percentage</a>
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
         <a href="about.html">About</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="content-section">
       <h1 class="page-title">404 — Calculator Page Not Found</h1>
-      <p class="page-lead">The page you requested could not be found. Pick one of our free U.S. calculators below:</p>
+      <p class="page-lead">The page you requested could not be found. Pick one of our 12 free U.S. calculators below:</p>
       <div class="related-links">
-        <a class="btn btn-primary" href="index.html">All Calculators</a>
+        <a class="btn btn-primary" href="index.html">All Calculators Hub</a>
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Pay</a>
         <a class="btn btn-secondary" href="hourly-to-salary.html">Hourly to Salary</a>
+        <a class="btn btn-secondary" href="mortgage-calculator.html">Mortgage Calculator</a>
+        <a class="btn btn-secondary" href="401k-retirement.html">401(k) Retirement</a>
+        <a class="btn btn-secondary" href="debt-payoff.html">Debt Payoff</a>
         <a class="btn btn-secondary" href="rent-affordability.html">Rent Budget</a>
         <a class="btn btn-secondary" href="auto-loan.html">Auto Loan</a>
         <a class="btn btn-secondary" href="freelance-rate.html">Freelance Rate</a>
-        <a class="btn btn-secondary" href="tip-calculator.html">Tip Split</a>
         <a class="btn btn-secondary" href="compound-interest.html">Compound Interest</a>
+        <a class="btn btn-secondary" href="scientific-calculator.html">Scientific Keypad</a>
+        <a class="btn btn-secondary" href="tip-calculator.html">Tip Split</a>
         <a class="btn btn-secondary" href="percentage-calculator.html">Percentage &amp; Discount</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>QuickCalc US</span>
-      <div class="footer-links">
-        <a href="index.html">All Tools</a>
-        <a href="privacy.html">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
-  <script src="assets/js/common.js"></script>
+  <script defer src="assets/js/common.js"></script>
 </body>
 </html>

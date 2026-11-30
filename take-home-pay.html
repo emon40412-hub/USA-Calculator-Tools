@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 U.S. Take-Home Paycheck &amp; Tax Calculator — QuickCalc US</title>
+  <meta name="description" content="Estimate your 2026 U.S. take-home pay after Federal income tax (IRS Rev. Proc. 2025-32), Social Security &amp; Medicare (FICA), State income tax, and 401(k) contributions.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="2026 U.S. Take-Home Paycheck &amp; Tax Calculator — QuickCalc US">
+  <meta property="og:description" content="Calculate net annual, monthly, and bi-weekly take-home pay using official 2026 IRS tax brackets, standard deductions, and FICA limits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/take-home-pay.html">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US 2026 Take-Home Paycheck and Tax Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 U.S. Take-Home Paycheck &amp; Tax Calculator — QuickCalc US">
+  <meta name="twitter:description" content="Calculate net annual, monthly, and bi-weekly take-home pay using 2026 IRS tax brackets and FICA limits.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/take-home-pay.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 U.S. Take-Home Paycheck and Tax Calculator",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/take-home-pay.html",
+    "description": "Free 2026 U.S. salary after-tax calculator estimating Federal tax, Social Security, Medicare, State tax, and pre-tax 401(k) deductions.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "featureList": "2026 IRS Federal brackets, FICA $184,500 cap, 401(k) deduction, Shareable URL, Scenario Comparison",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "2026 Take-Home Pay Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/take-home-pay.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the 2026 Federal standard deduction?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under IRS Rev. Proc. 2025-32 for tax year 2026, the standard deduction is $16,100 for Single filers, $32,200 for Married Filing Jointly, and $24,150 for Head of Household."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 2026 Social Security tax wage cap?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 2026, the OASDI Social Security tax (6.2% for employees) applies up to $184,500 in FICA wages, while the 1.45% Medicare tax applies to all covered earnings (plus 0.9% Additional Medicare over $200,000 Single / $250,000 Joint)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a traditional 401(k) reduce Federal income tax and FICA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Traditional pre-tax 401(k) contributions (up to $24,500 in 2026 for workers under 50) reduce your Federal and most State taxable income, though they remain subject to Social Security and Medicare (FICA) payroll taxes."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="take-home-pay">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html" aria-current="page">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; 2026 Take-Home Pay Calculator</div>
+    <h1 class="page-title">2026 U.S. Take-Home Paycheck &amp; Tax Calculator</h1>
+    <p class="page-lead">See your estimated net pay after 2026 IRS Federal income tax, Social Security &amp; Medicare (FICA), State income tax, and pre-tax 401(k) or health deductions.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Paycheck tax inputs">
+        <h2>Salary &amp; Tax Profile (2026)</h2>
+        <div class="field-group">
+          <label for="annualGross">Annual Gross Salary ($ USD)</label>
+          <input id="annualGross" type="number" min="0" step="1000" value="75000">
+          <input type="range" data-sync="annualGross" min="20000" max="300000" step="1000" value="75000" aria-label="Annual gross salary slider">
+          <div class="preset-row" aria-label="Common salary presets">
+            <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="50000">$50k</button>
+            <button class="preset-btn active" type="button" data-preset-target="annualGross" data-preset-value="75000">$75k</button>
+            <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="100000">$100k</button>
+            <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="150000">$150k</button>
+            <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="200000">$200k</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="filingStatus">2026 Filing Status</label>
+            <select id="filingStatus">
+              <option value="single" selected>Single ($16,100 std. deduction)</option>
+              <option value="married">Married Filing Jointly ($32,200)</option>
+              <option value="hoh">Head of Household ($24,150)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="stateTaxPct">Effective State Tax (%)</label>
+            <input id="stateTaxPct" type="number" min="0" max="15" step="0.1" value="4.5">
+            <div class="preset-row" aria-label="State tax quick presets">
+              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
+              <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
+              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="6">6% NY/NJ</button>
+              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="9.3">9.3% CA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="preTax401kPct">Pre-Tax 401(k) Contribution (%)</label>
+            <input id="preTax401kPct" type="number" min="0" max="100" step="0.5" value="5">
+            <div class="hint">2026 IRS employee limit: $24,500.</div>
+          </div>
+          <div class="field-group">
+            <label for="healthInsuranceAnnual">Pre-Tax Health / HSA ($/yr)</label>
+            <input id="healthInsuranceAnnual" type="number" min="0" step="100" value="1800">
+            <div class="hint">Sec. 125 deductions lower Federal &amp; FICA.</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Estimated net paycheck breakdown">
+        <h2>Estimated Net Take-Home Pay</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Annual Net Take-Home Pay</div>
+          <div id="out-net-annual" class="highlight-value">$55,585.50</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="label">Monthly Net Pay</div><div id="out-net-monthly" class="value">$4,632.13</div></div>
+          <div class="stat-box"><div class="label">Bi-Weekly Paycheck (26/yr)</div><div id="out-net-biweekly" class="value">$2,137.90</div></div>
+          <div class="stat-box"><div class="label">Federal Income Tax</div><div id="out-fed-tax" class="value">$6,133.50</div></div>
+          <div class="stat-box"><div class="label">FICA (6.2% SS + 1.45% Med)</div><div id="out-fica-tax" class="value">$5,599.80</div></div>
+          <div class="stat-box"><div class="label">Estimated State Tax</div><div id="out-state-tax" class="value">$3,125.25</div></div>
+          <div class="stat-box"><div class="label">Pre-Tax 401(k) Saved</div><div id="out-401k" class="value">$3,750.00</div></div>
+        </div>
+        <div id="donut-chart" class="chart-box"></div>
+        <p class="hint" style="margin-top:0.85rem;">Effective total tax rate: <strong id="out-eff-tax">19.8% (22% marg.)</strong></p>
+      </section>
+    </div>
+
+    <aside id="native-ad-slot" class="native-ad-slot" aria-label="Sponsored advertisement">
+      <span class="sponsored-badge">Sponsored</span>
+      <div id="container-c54840f0060457f7a9a66b392ac69ee6"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6"></script>
+    </aside>
+
+    <section class="content-section">
+      <h2>2026 Federal Income Tax Brackets (IRS Rev. Proc. 2025-32)</h2>
+      <p>The Federal income tax is progressive: only the dollars inside each bracket are taxed at that bracket's rate, after subtracting the 2026 standard deduction (<strong>$16,100</strong> Single, <strong>$32,200</strong> Married Filing Jointly, <strong>$24,150</strong> Head of Household) and eligible pre-tax deductions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tax Rate</th>
+              <th>Single Filers (Taxable Income)</th>
+              <th>Married Filing Jointly</th>
+              <th>Head of Household</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>10%</strong></td><td>$0 to $12,400</td><td>$0 to $24,800</td><td>$0 to $17,700</td></tr>
+            <tr><td><strong>12%</strong></td><td>$12,401 to $50,400</td><td>$24,801 to $100,800</td><td>$17,701 to $67,450</td></tr>
+            <tr><td><strong>22%</strong></td><td>$50,401 to $105,700</td><td>$100,801 to $211,400</td><td>$67,451 to $105,700</td></tr>
+            <tr><td><strong>24%</strong></td><td>$105,701 to $201,775</td><td>$211,401 to $403,550</td><td>$105,701 to $201,750</td></tr>
+            <tr><td><strong>32%</strong></td><td>$201,776 to $256,225</td><td>$403,551 to $512,450</td><td>$201,751 to $256,200</td></tr>
+            <tr><td><strong>35%</strong></td><td>$256,226 to $640,600</td><td>$512,451 to $768,700</td><td>$256,201 to $640,600</td></tr>
+            <tr><td><strong>37%</strong></td><td>Over $640,600</td><td>Over $768,700</td><td>Over $640,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which U.S. states have 0% state income tax on wages?</h3>
+        <p>Nine U.S. states impose no personal wage income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. Select the <code>0% TX/FL</code> preset above if you live in one of these states.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the 2026 Social Security and Medicare (FICA) rate?</h3>
+        <p>Employees pay 6.2% Social Security up to the 2026 wage cap of $184,500, plus 1.45% Medicare on all FICA wages (and an extra 0.9% Additional Medicare surtax above $200,000 Single / $250,000 Married Joint).</p>
+      </div>
+      <div class="faq-item">
+        <h3>How can I compare two job offers or state moves?</h3>
+        <p>Click <strong>Pin Compare</strong> to lock your current salary and state tax setup as Scenario A, then adjust the salary or state tax rate to immediately see the take-home difference side by side.</p>
+      </div>
+
+      <div class="disclaimer">
+        Estimates use 2026 IRS Rev. Proc. 2025-32 Federal brackets, standard deductions, and FICA thresholds with an effective state tax rate input. Does not include local city taxes, itemized deductions, or tax credits. Consult a CPA for official tax advice.
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="hourly-to-salary.html">Hourly to Salary Calculator</a>
+        <a class="btn btn-secondary" href="401k-retirement.html">401(k) Retirement Planner</a>
+        <a class="btn btn-secondary" href="rent-affordability.html">Rent Affordability Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — 2026 Take-Home Pay Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
+</body>
+</html>

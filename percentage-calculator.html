@@ -6,14 +6,27 @@
   <title>Percentage &amp; Discount Calculator (US) — QuickCalc US</title>
   <meta name="description" content="Solve everyday percentages, percentage increase or decrease, store discounts, and U.S. sales tax totals instantly in one place.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Percentage &amp; Discount Calculator (US) — QuickCalc US">
   <meta property="og:description" content="Solve everyday percentages, percent change, store sale discounts, and U.S. sales tax checkout totals.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/percentage-calculator.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US Percentage and Discount Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Percentage &amp; Discount Calculator (US) — QuickCalc US">
+  <meta name="twitter:description" content="Solve everyday percentages, percent change, store discounts, and U.S. sales tax.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
   <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/percentage-calculator.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,6 +36,16 @@
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "Percentage & Discount Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/percentage-calculator.html" }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -43,6 +66,7 @@
   </script>
 </head>
 <body data-calc="percentage-calculator">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
@@ -51,22 +75,24 @@
         <span class="brand-badge">US</span>
       </a>
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="index.html">All Tools</a>
-        <a href="hourly-to-salary.html">Hourly to Salary</a>
-        <a href="freelance-rate.html">Freelance Rate</a>
-        <a href="tip-calculator.html">Tip Split</a>
-        <a href="compound-interest.html">Compound Interest</a>
-        <a href="percentage-calculator.html" aria-current="page">Percentage</a>
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
         <a href="about.html">About</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Percentage &amp; Discount Calculator</div>
     <h1 class="page-title">Percentage &amp; Discount Calculator</h1>
     <p class="page-lead">Calculate common percentage questions, percent change, and U.S. retail sale prices with sales tax in real time.</p>
@@ -185,22 +211,61 @@
     <section class="content-section">
       <h2>How U.S. Store Discounts &amp; Sales Tax Are Calculated</h2>
       <p>In most U.S. states, retail discounts are subtracted from the sticker price first, and state/local sales tax is applied to the discounted subtotal. Enter <code>0</code> in Sales Tax if you live in a sales-tax-free state such as Delaware, Montana, New Hampshire, or Oregon.</p>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="tip-calculator.html">Tip &amp; Bill Split Calculator</a>
+        <a class="btn btn-secondary" href="scientific-calculator.html">Scientific Keypad</a>
+        <a class="btn btn-secondary" href="auto-loan.html">Auto Loan &amp; Sales Tax</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>QuickCalc US — Percentage &amp; Discount Calculator</span>
-      <div class="footer-links">
-        <a href="index.html">All Tools</a>
-        <a href="tip-calculator.html">Tip Split</a>
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — Percentage &amp; Discount Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/common.js"></script>
-  <script src="assets/js/calculators.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
 </body>
 </html>

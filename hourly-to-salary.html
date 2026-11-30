@@ -6,22 +6,46 @@
   <title>Hourly to Salary Calculator (US) — QuickCalc US</title>
   <meta name="description" content="Convert your U.S. hourly pay rate to annual salary, monthly, bi-weekly, weekly, and daily gross pay—including overtime hours and custom work weeks.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Hourly to Salary Calculator (US) — QuickCalc US">
   <meta property="og:description" content="Convert any U.S. hourly wage into annual, monthly, bi-weekly, and weekly gross income plus an instant $15–$60/hr reference chart.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/hourly-to-salary.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US Hourly to Salary Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hourly to Salary Calculator (US) — QuickCalc US">
+  <meta name="twitter:description" content="Convert any U.S. hourly wage into annual, monthly, bi-weekly, and weekly gross income.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
   <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/hourly-to-salary.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Hourly to Salary Calculator (US)",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/hourly-to-salary.html",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "Hourly to Salary Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/hourly-to-salary.html" }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -50,6 +74,7 @@
   </script>
 </head>
 <body data-calc="hourly-to-salary">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
@@ -58,22 +83,24 @@
         <span class="brand-badge">US</span>
       </a>
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="index.html">All Tools</a>
-        <a href="hourly-to-salary.html" aria-current="page">Hourly to Salary</a>
-        <a href="freelance-rate.html">Freelance Rate</a>
-        <a href="tip-calculator.html">Tip Split</a>
-        <a href="compound-interest.html">Compound Interest</a>
-        <a href="percentage-calculator.html">Percentage</a>
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html" aria-current="page">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
         <a href="about.html">About</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Hourly to Salary Calculator</div>
     <h1 class="page-title">Hourly to Salary Calculator (US)</h1>
     <p class="page-lead">Convert an hourly wage into annual, monthly, bi-weekly, and weekly gross income—with support for unpaid time off and overtime.</p>
@@ -124,6 +151,7 @@
         <div class="action-row">
           <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
           <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+          <a id="takehome-handoff-link" class="btn btn-secondary" href="take-home-pay.html?annualGross=52000">Estimate After-Tax &rarr;</a>
         </div>
       </section>
 
@@ -217,6 +245,7 @@
         These calculations show gross (pre-tax) income and do not account for federal income tax, state tax, Social Security, Medicare, or benefit deductions.
       </div>
       <div class="related-links">
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Pay &amp; Tax</a>
         <a class="btn btn-secondary" href="rent-affordability.html">How Much Rent Can I Afford?</a>
         <a class="btn btn-secondary" href="freelance-rate.html">Freelance Hourly Rate</a>
         <a class="btn btn-secondary" href="auto-loan.html">Auto Loan Calculator</a>
@@ -225,18 +254,52 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>QuickCalc US — Hourly to Salary Calculator</span>
-      <div class="footer-links">
-        <a href="index.html">All Tools</a>
-        <a href="freelance-rate.html">Freelance Rate</a>
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — Hourly to Salary Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/common.js"></script>
-  <script src="assets/js/calculators.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
 </body>
 </html>

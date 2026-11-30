@@ -9,9 +9,21 @@
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
     },
     {
+      id: "take-home-pay",
+      label: "Take-Home Tax",
+      page: "take-home-pay.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
+    },
+    {
+      id: "mortgage-calculator",
+      label: "Mortgage",
+      page: "mortgage-calculator.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-6h6v6"/></svg>',
+    },
+    {
       id: "digital-pad",
       label: "Smart Keypad",
-      page: null,
+      page: "scientific-calculator.html",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>',
     },
     {
@@ -19,6 +31,12 @@
       label: "Compound Growth",
       page: "compound-interest.html",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    },
+    {
+      id: "401k-retirement",
+      label: "401(k) Plan",
+      page: "401k-retirement.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 10l7-7 7 7"/><path d="M4 20h16"/></svg>',
     },
     {
       id: "auto-loan",
@@ -31,6 +49,12 @@
       label: "Rent Budget",
       page: "rent-affordability.html",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>',
+    },
+    {
+      id: "debt-payoff",
+      label: "Debt Payoff",
+      page: "debt-payoff.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
     },
     {
       id: "freelance-rate",
@@ -107,11 +131,289 @@
                 <button id="pad-copy-btn" class="btn btn-primary" type="button">Copy Result</button>
                 <button class="key-btn sci" style="padding:0.55rem 0.9rem;" type="button" data-pad-key="pi">π</button>
                 <button class="key-btn sci" style="padding:0.55rem 0.9rem;" type="button" data-pad-key="INV">1/x</button>
+                ${fullGuideLink("scientific-calculator.html", "Scientific Page")}
               </div>
+              <p class="hint">Tip: You can type directly on your keyboard (0–9, +, -, *, /, ^, Enter, Esc).</p>
             </section>
             <section class="panel" aria-label="Calculation history">
-              <h2>History Tape</h2>
+              <div class="table-toolbar" style="margin-top:0;margin-bottom:0.75rem;">
+                <h2 style="margin:0;">History Tape</h2>
+                <button id="pad-clear-history-btn" class="preset-btn" type="button">Clear</button>
+              </div>
               <div id="pad-history" class="history-list"></div>
+            </section>
+          </div>`;
+
+      case "take-home-pay":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>2026 Paycheck &amp; Tax Inputs</h2>
+              <div class="field-group">
+                <label for="annualGross">Annual Gross Salary ($ USD)</label>
+                <input id="annualGross" type="number" min="0" step="1000" value="75000">
+                <input type="range" data-sync="annualGross" min="20000" max="300000" step="1000" value="75000" aria-label="Annual gross slider">
+                <div class="preset-row">
+                  <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="50000">$50k</button>
+                  <button class="preset-btn active" type="button" data-preset-target="annualGross" data-preset-value="75000">$75k</button>
+                  <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="100000">$100k</button>
+                  <button class="preset-btn" type="button" data-preset-target="annualGross" data-preset-value="150000">$150k</button>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="filingStatus">2026 Filing Status</label>
+                  <select id="filingStatus">
+                    <option value="single" selected>Single ($16,100 std ded.)</option>
+                    <option value="married">Married Joint ($32,200)</option>
+                    <option value="hoh">Head of Household ($24,150)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="stateTaxPct">State Income Tax (%)</label>
+                  <input id="stateTaxPct" type="number" min="0" max="15" step="0.1" value="4.5">
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
+                    <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
+                    <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="7.5">7.5% High</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="preTax401kPct">Pre-Tax 401(k) (%)</label>
+                  <input id="preTax401kPct" type="number" min="0" max="100" step="0.5" value="5">
+                </div>
+                <div class="field-group">
+                  <label for="healthInsuranceAnnual">Pre-Tax Health ($/yr)</label>
+                  <input id="healthInsuranceAnnual" type="number" min="0" step="100" value="1800">
+                </div>
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("take-home-pay.html", "2026 Tax Brackets Guide")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Estimated Take-Home Pay</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">Annual Net Take-Home</div>
+                <div id="out-net-annual" class="highlight-value">$55,585.50</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">Monthly Net</div><div id="out-net-monthly" class="value">$4,632.13</div></div>
+                <div class="stat-box"><div class="label">Bi-Weekly Paycheck</div><div id="out-net-biweekly" class="value">$2,137.90</div></div>
+                <div class="stat-box"><div class="label">Federal Income Tax</div><div id="out-fed-tax" class="value">$6,133.50</div></div>
+                <div class="stat-box"><div class="label">FICA (SS + Medicare)</div><div id="out-fica-tax" class="value">$5,599.80</div></div>
+                <div class="stat-box"><div class="label">State Tax</div><div id="out-state-tax" class="value">$3,125.25</div></div>
+                <div class="stat-box"><div class="label">401(k) Saved</div><div id="out-401k" class="value">$3,750.00</div></div>
+              </div>
+              <div id="donut-chart" class="chart-box"></div>
+              <p class="hint">Effective tax rate: <strong id="out-eff-tax">19.8% (22% marg.)</strong></p>
+            </section>
+          </div>`;
+
+      case "mortgage-calculator":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>Home Price &amp; Mortgage Terms</h2>
+              <div class="field-group">
+                <label for="homePrice">Home Purchase Price ($ USD)</label>
+                <input id="homePrice" type="number" min="0" step="5000" value="420000">
+                <input type="range" data-sync="homePrice" min="100000" max="1500000" step="5000" value="420000" aria-label="Home price slider">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="downPaymentPct">Down Payment (%)</label>
+                  <input id="downPaymentPct" type="number" min="0" max="90" step="1" value="20">
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-preset-target="downPaymentPct" data-preset-value="5">5%</button>
+                    <button class="preset-btn" type="button" data-preset-target="downPaymentPct" data-preset-value="10">10%</button>
+                    <button class="preset-btn active" type="button" data-preset-target="downPaymentPct" data-preset-value="20">20%</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="interestRatePct">Mortgage Rate (%)</label>
+                  <input id="interestRatePct" type="number" min="0" max="20" step="0.1" value="6.5">
+                  <input type="range" data-sync="interestRatePct" min="2" max="12" step="0.1" value="6.5" aria-label="Mortgage rate slider">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="termYears">Loan Term</label>
+                  <select id="termYears">
+                    <option value="15">15 Years Fixed</option>
+                    <option value="20">20 Years Fixed</option>
+                    <option value="30" selected>30 Years Fixed</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="propertyTaxAnnual">Property Tax ($/yr)</label>
+                  <input id="propertyTaxAnnual" type="number" min="0" step="100" value="4800">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="homeInsuranceAnnual">Home Insurance ($/yr)</label>
+                  <input id="homeInsuranceAnnual" type="number" min="0" step="100" value="1600">
+                </div>
+                <div class="field-group">
+                  <label for="hoaMonthly">HOA Dues ($/mo)</label>
+                  <input id="hoaMonthly" type="number" min="0" step="25" value="0">
+                </div>
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("mortgage-calculator.html", "Amortization & 15 vs 30 Yr")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Monthly Housing Payment (PITI)</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">Total Monthly Mortgage</div>
+                <div id="out-total-monthly" class="highlight-value">$2,657.76/mo</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">Principal &amp; Interest</div><div id="out-pi" class="value">$2,124.43</div></div>
+                <div class="stat-box"><div class="label">Loan Amount</div><div id="out-loan-amount" class="value">$336,000.00</div></div>
+                <div class="stat-box"><div class="label">Down Payment / LTV</div><div id="out-down-dollar" class="value">$84,000.00 (80.0% LTV)</div></div>
+                <div class="stat-box"><div class="label">Tax &amp; Insurance / mo</div><div id="out-tax-ins" class="value">$533.33</div></div>
+                <div class="stat-box"><div class="label">PMI &amp; HOA / mo</div><div id="out-pmi-hoa" class="value">$0.00</div></div>
+                <div class="stat-box"><div class="label">Total Lifetime Interest</div><div id="out-total-interest" class="value">$428,793.56</div></div>
+              </div>
+              <div id="donut-chart" class="chart-box"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Term</th>
+                      <th>P&amp;I Only</th>
+                      <th>Total Monthly</th>
+                      <th>Total Interest</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mortgage-comparison-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>`;
+
+      case "401k-retirement":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>401(k) Contribution Plan</h2>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="currentAge">Current Age</label>
+                  <input id="currentAge" type="number" min="18" max="75" step="1" value="30">
+                </div>
+                <div class="field-group">
+                  <label for="retirementAge">Retirement Age</label>
+                  <input id="retirementAge" type="number" min="30" max="85" step="1" value="65">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="currentBalance">Current 401(k) ($)</label>
+                  <input id="currentBalance" type="number" min="0" step="1000" value="25000">
+                </div>
+                <div class="field-group">
+                  <label for="annualSalary">Annual Salary ($)</label>
+                  <input id="annualSalary" type="number" min="0" step="1000" value="80000">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="contributionPct">Your Contribution (%)</label>
+                  <input id="contributionPct" type="number" min="0" max="100" step="0.5" value="8">
+                  <input type="range" data-sync="contributionPct" min="0" max="30" step="0.5" value="8" aria-label="401k contribution slider">
+                </div>
+                <div class="field-group">
+                  <label for="employerMatchPct">Employer Match (%)</label>
+                  <input id="employerMatchPct" type="number" min="0" max="20" step="0.5" value="4">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="annualReturnPct">Annual Return (%)</label>
+                <input id="annualReturnPct" type="number" min="0" max="20" step="0.2" value="7">
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("401k-retirement.html", "2026 Limits & Schedule")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Retirement Nest Egg</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">Projected 401(k) Balance</div>
+                <div id="out-401k-balance" class="highlight-value">$1,599,510.17</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">4% Safe Income / mo</div><div id="out-401k-monthly-draw" class="value">$5,331.70/mo</div></div>
+                <div class="stat-box"><div class="label">Annual Total Added</div><div id="out-401k-annual-contrib" class="value">$9,600.00/yr</div></div>
+                <div class="stat-box"><div class="label">Your Contributions</div><div id="out-401k-employee" class="value">$249,000.00</div></div>
+                <div class="stat-box"><div class="label">Employer Match Total</div><div id="out-401k-match" class="value">$112,000.00</div></div>
+                <div class="stat-box"><div class="label">Investment Growth</div><div id="out-401k-growth" class="value">$1,238,510.17</div></div>
+              </div>
+              <div id="growth-chart" class="chart-box"></div>
+              <div id="donut-chart" class="chart-box"></div>
+            </section>
+          </div>`;
+
+      case "debt-payoff":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>Credit Card / Debt Details</h2>
+              <div class="field-group">
+                <label for="debtBalance">Current Balance ($ USD)</label>
+                <input id="debtBalance" type="number" min="0" step="100" value="8500">
+                <input type="range" data-sync="debtBalance" min="500" max="100000" step="250" value="8500" aria-label="Debt balance slider">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="debtApr">Interest Rate (APR %)</label>
+                  <input id="debtApr" type="number" min="0" max="50" step="0.25" value="21.99">
+                </div>
+                <div class="field-group">
+                  <label for="monthlyPayment">Monthly Payment ($)</label>
+                  <input id="monthlyPayment" type="number" min="1" step="10" value="260">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="extraPayment">Extra Monthly Payment ($)</label>
+                <input id="extraPayment" type="number" min="0" step="10" value="100">
+                <div class="preset-row">
+                  <button class="preset-btn" type="button" data-preset-target="extraPayment" data-preset-value="0">$0</button>
+                  <button class="preset-btn" type="button" data-preset-target="extraPayment" data-preset-value="50">+$50</button>
+                  <button class="preset-btn active" type="button" data-preset-target="extraPayment" data-preset-value="100">+$100</button>
+                  <button class="preset-btn" type="button" data-preset-target="extraPayment" data-preset-value="250">+$250</button>
+                </div>
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("debt-payoff.html", "Payoff Schedule & Tips")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Debt-Free Timeline</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">Time to Debt-Free</div>
+                <div id="out-payoff-time" class="highlight-value">32 mos (2.7 yrs)</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">Total Interest Paid</div><div id="out-debt-interest" class="value">$2,785.11</div></div>
+                <div class="stat-box"><div class="label">Interest Saved (Extra)</div><div id="out-interest-saved" class="value">$1,929.40</div></div>
+                <div class="stat-box"><div class="label">Time Saved</div><div id="out-months-saved" class="value">19 months faster</div></div>
+                <div class="stat-box"><div class="label">Total Amount Paid</div><div id="out-debt-total" class="value">$11,285.11</div></div>
+              </div>
+              <div id="donut-chart" class="chart-box"></div>
             </section>
           </div>`;
 
@@ -162,6 +464,7 @@
               <div class="action-row">
                 <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
                 <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                <a id="takehome-handoff-link" class="btn btn-secondary" href="take-home-pay.html?annualGross=52000">Estimate After-Tax &rarr;</a>
                 ${fullGuideLink("hourly-to-salary.html", "Salary Chart ($15–$60/hr)")}
               </div>
             </section>
@@ -597,23 +900,47 @@
     });
 
     const filterInput = document.getElementById("tool-search");
-    if (filterInput) {
-      const cards = Array.from(document.querySelectorAll("[data-tool-card]"));
-      const emptyState = document.getElementById("empty-search");
-      filterInput.addEventListener("input", () => {
-        const query = filterInput.value.trim().toLowerCase();
-        let visibleCount = 0;
-        cards.forEach((card) => {
-          const match =
-            !query ||
-            card.textContent.toLowerCase().includes(query) ||
-            (card.dataset.keywords || "").toLowerCase().includes(query);
-          card.classList.toggle("hidden", !match);
-          if (match) visibleCount += 1;
-        });
-        if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+    const cards = Array.from(document.querySelectorAll("[data-tool-card]"));
+    const emptyState = document.getElementById("empty-search");
+    const catBtns = Array.from(document.querySelectorAll("[data-filter-cat]"));
+    let activeCategory = "all";
+
+    const applyFilters = () => {
+      const query = filterInput ? filterInput.value.trim().toLowerCase() : "";
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matchesQuery =
+          !query ||
+          card.textContent.toLowerCase().includes(query) ||
+          (card.dataset.keywords || "").toLowerCase().includes(query);
+        const matchesCat =
+          activeCategory === "all" || (card.dataset.category || "") === activeCategory;
+        const match = matchesQuery && matchesCat;
+        card.classList.toggle("hidden", !match);
+        if (match) visibleCount += 1;
       });
+      if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+    };
+
+    if (filterInput) {
+      filterInput.addEventListener("input", applyFilters);
+      try {
+        const q = new URLSearchParams(window.location.search).get("q");
+        if (q) {
+          filterInput.value = q;
+        }
+      } catch (_) {}
     }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.filterCat || "all";
+        catBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        applyFilters();
+      });
+    });
+
+    applyFilters();
 
     const hashId = (window.location.hash || "").replace("#", "");
     activateTab(hashId || "hourly-to-salary");
