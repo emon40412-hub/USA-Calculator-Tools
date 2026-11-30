@@ -179,6 +179,84 @@
     };
   }
 
+  function calculateRentAffordability({
+    annualGrossIncome = 60000,
+    monthlyDebts = 300,
+    rentRatioPct = 30,
+  }) {
+    const annual = nonNegative(annualGrossIncome);
+    const debts = nonNegative(monthlyDebts);
+    const ratio = Math.min(80, nonNegative(rentRatioPct)) / 100;
+    const monthlyGross = annual / 12;
+
+    const recommendedRent = monthlyGross * ratio;
+    const conservativeRent = monthlyGross * 0.25;
+    const standardThirtyRent = monthlyGross * 0.3;
+    const stretchRent = monthlyGross * 0.35;
+    const fortyXLandlordCap = annual / 40;
+    const dtiAdjustedCap = Math.max(0, monthlyGross * 0.36 - debts);
+    const remainingBeforeTax = Math.max(0, monthlyGross - recommendedRent - debts);
+
+    return {
+      monthlyGross,
+      recommendedRent,
+      conservativeRent,
+      standardThirtyRent,
+      stretchRent,
+      fortyXLandlordCap,
+      dtiAdjustedCap,
+      remainingBeforeTax,
+    };
+  }
+
+  function computeLoanPayment(principal, aprPct, months) {
+    const p = nonNegative(principal);
+    const m = Math.max(1, Math.floor(nonNegative(months) || 60));
+    const r = nonNegative(aprPct) / 100 / 12;
+    if (p === 0) {
+      return { monthlyPayment: 0, totalPaid: 0, totalInterest: 0 };
+    }
+    const monthlyPayment =
+      r === 0 ? p / m : (p * r * Math.pow(1 + r, m)) / (Math.pow(1 + r, m) - 1);
+    const totalPaid = monthlyPayment * m;
+    return {
+      monthlyPayment,
+      totalPaid,
+      totalInterest: Math.max(0, totalPaid - p),
+    };
+  }
+
+  function calculateAutoLoan({
+    vehiclePrice = 32000,
+    downPayment = 4000,
+    tradeInValue = 0,
+    salesTaxPct = 6.5,
+    aprPct = 6.5,
+    termMonths = 60,
+  }) {
+    const price = nonNegative(vehiclePrice);
+    const upfront = nonNegative(downPayment) + nonNegative(tradeInValue);
+    const salesTax = price * (nonNegative(salesTaxPct) / 100);
+    const loanPrincipal = Math.max(0, price + salesTax - upfront);
+    const selected = computeLoanPayment(loanPrincipal, aprPct, termMonths);
+
+    const termComparisons = [36, 48, 60, 72].map((months) => ({
+      months,
+      ...computeLoanPayment(loanPrincipal, aprPct, months),
+    }));
+
+    return {
+      loanPrincipal,
+      salesTax,
+      upfront,
+      monthlyPayment: selected.monthlyPayment,
+      totalPaid: selected.totalPaid,
+      totalInterest: selected.totalInterest,
+      totalVehicleCost: upfront + selected.totalPaid,
+      termComparisons,
+    };
+  }
+
   // Browser DOM Initializers
   function initBrowserPage() {
     if (typeof document === "undefined" || typeof window === "undefined" || !window.CalcCommon) {
@@ -333,6 +411,10 @@
           setText("out-contributions", formatUSD(res.totalContributions));
           setText("out-interest", formatUSD(res.totalInterest));
           setText("out-apy", `${formatNumber(res.effectiveAnnualRatePct, 2)}% APY`);
+          setText(
+            "out-double-years",
+            annualRatePct > 0 ? `${formatNumber(72 / annualRatePct, 1)} yrs` : "—"
+          );
 
           const contribPct = res.endingBalance > 0 ? (res.totalContributions / res.endingBalance) * 100 : 100;
           const interestPct = Math.max(0, 100 - contribPct);
@@ -422,6 +504,97 @@
           return `Discount Check: ${formatUSD(originalPrice)} with ${discountPct}% off = ${formatUSD(res.salePrice)} (+ ${formatUSD(res.salesTaxAmount)} tax = ${formatUSD(res.finalPrice)}).`;
         },
       });
+    } else if (calcType === "rent-affordability") {
+      bindCalculator({
+        inputIds: ["annualIncome", "monthlyDebts", "rentRatio"],
+        defaults: {
+          annualIncome: 65000,
+          monthlyDebts: 350,
+          rentRatio: 30,
+        },
+        resetBtnId: "reset-btn",
+        copyBtnId: "copy-btn",
+        onRender: () => {
+          const annualGrossIncome = readNumber("annualIncome", 0);
+          const monthlyDebts = readNumber("monthlyDebts", 0);
+          const rentRatioPct = readNumber("rentRatio", 30);
+
+          const res = calculateRentAffordability({
+            annualGrossIncome,
+            monthlyDebts,
+            rentRatioPct,
+          });
+
+          setText("out-max-rent", `${formatUSD(res.recommendedRent)}/mo`);
+          setText("out-monthly-gross", formatUSD(res.monthlyGross));
+          setText("out-conservative", formatUSD(res.conservativeRent));
+          setText("out-40x", formatUSD(res.fortyXLandlordCap));
+          setText("out-dti", formatUSD(res.dtiAdjustedCap));
+          setText("out-remaining", formatUSD(res.remainingBeforeTax));
+
+          return `Rent Budget (${rentRatioPct}% of ${formatUSD(annualGrossIncome)}/yr): Up to ${formatUSD(res.recommendedRent)}/mo | 40x Landlord Cap: ${formatUSD(res.fortyXLandlordCap)}/mo | Debt-Adjusted 36% Cap: ${formatUSD(res.dtiAdjustedCap)}/mo.`;
+        },
+      });
+    } else if (calcType === "auto-loan") {
+      bindCalculator({
+        inputIds: ["vehiclePrice", "downPayment", "tradeIn", "salesTaxPct", "aprPct", "loanTerm"],
+        defaults: {
+          vehiclePrice: 32000,
+          downPayment: 4000,
+          tradeIn: 0,
+          salesTaxPct: 6.5,
+          aprPct: 6.5,
+          loanTerm: 60,
+        },
+        resetBtnId: "reset-btn",
+        copyBtnId: "copy-btn",
+        onRender: () => {
+          const vehiclePrice = readNumber("vehiclePrice", 0);
+          const downPayment = readNumber("downPayment", 0);
+          const tradeInValue = readNumber("tradeIn", 0);
+          const salesTaxPct = readNumber("salesTaxPct", 0);
+          const aprPct = readNumber("aprPct", 0);
+          const termMonths = readNumber("loanTerm", 60);
+
+          const res = calculateAutoLoan({
+            vehiclePrice,
+            downPayment,
+            tradeInValue,
+            salesTaxPct,
+            aprPct,
+            termMonths,
+          });
+
+          setText("out-monthly-payment", `${formatUSD(res.monthlyPayment)}/mo`);
+          setText("out-loan-amount", formatUSD(res.loanPrincipal));
+          setText("out-total-interest", formatUSD(res.totalInterest));
+          setText("out-sales-tax", formatUSD(res.salesTax));
+          setText("out-total-cost", formatUSD(res.totalVehicleCost));
+
+          const principalPct = res.totalPaid > 0 ? (res.loanPrincipal / res.totalPaid) * 100 : 100;
+          const interestPct = Math.max(0, 100 - principalPct);
+          const barPrincipal = document.getElementById("bar-loan-principal");
+          const barInterest = document.getElementById("bar-loan-interest");
+          if (barPrincipal) barPrincipal.style.width = `${principalPct.toFixed(1)}%`;
+          if (barInterest) barInterest.style.width = `${interestPct.toFixed(1)}%`;
+
+          const tbody = document.getElementById("loan-comparison-body");
+          if (tbody) {
+            tbody.innerHTML = res.termComparisons
+              .map(
+                (row) => `<tr>
+                  <td>${row.months} months (${row.months / 12} yrs)</td>
+                  <td><strong>${formatUSD(row.monthlyPayment)}/mo</strong></td>
+                  <td>${formatUSD(row.totalInterest)}</td>
+                  <td>${formatUSD(row.totalPaid)}</td>
+                </tr>`
+              )
+              .join("");
+          }
+
+          return `Auto Loan (${termMonths} mo @ ${aprPct}% APR): ${formatUSD(res.monthlyPayment)}/mo on ${formatUSD(res.loanPrincipal)} financed (Total Interest: ${formatUSD(res.totalInterest)}).`;
+        },
+      });
     }
   }
 
@@ -435,5 +608,7 @@
     calculateTipSplit,
     calculateCompoundInterest,
     calculatePercentages,
+    calculateRentAffordability,
+    calculateAutoLoan,
   };
 });

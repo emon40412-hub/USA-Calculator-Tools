@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Loan Monthly Payment Calculator (US) — QuickCalc US</title>
+  <meta name="description" content="Estimate your monthly U.S. car loan payment, total interest, sales tax, and compare 36, 48, 60, and 72-month auto loan terms side by side.">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/auto-loan.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "U.S. Auto Loan Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is a $30,000 car loan per month for 60 months?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 6.5% APR over 60 months, a $30,000 financed balance comes to about $586.98 per month, with $5,218.70 in total interest over the life of the loan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a 60-month or 72-month car loan better?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 60-month loan costs slightly more per month than a 72-month loan, but saves substantially on total interest and reduces the risk of owing more than the vehicle is worth."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="auto-loan">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="rent-affordability.html">Rent Budget</a>
+        <a href="auto-loan.html" aria-current="page">Auto Loan</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="compound-interest.html">Savings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Auto Loan Calculator</div>
+    <h1 class="page-title">U.S. Auto Loan Payment Calculator</h1>
+    <p class="page-lead">Estimate your monthly car payment, sales tax, and total interest—and compare 36, 48, 60, and 72-month financing side by side.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Car loan parameters">
+        <h2>Vehicle &amp; Loan Terms</h2>
+        <div class="field-group">
+          <label for="vehiclePrice">Vehicle Price ($ USD)</label>
+          <input id="vehiclePrice" type="number" min="0" step="500" value="32000">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="downPayment">Down Payment ($)</label>
+            <input id="downPayment" type="number" min="0" step="250" value="4000">
+          </div>
+          <div class="field-group">
+            <label for="tradeIn">Trade-In Value ($)</label>
+            <input id="tradeIn" type="number" min="0" step="250" value="0">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="salesTaxPct">Sales Tax Rate (%)</label>
+            <input id="salesTaxPct" type="number" min="0" max="20" step="0.1" value="6.5">
+          </div>
+          <div class="field-group">
+            <label for="aprPct">Interest Rate (APR %)</label>
+            <input id="aprPct" type="number" min="0" max="35" step="0.1" value="6.5">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset-target="aprPct" data-preset-value="4.9">4.9%</button>
+              <button class="preset-btn active" type="button" data-preset-target="aprPct" data-preset-value="6.5">6.5%</button>
+              <button class="preset-btn" type="button" data-preset-target="aprPct" data-preset-value="8.5">8.5%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="loanTerm">Loan Term (Months)</label>
+          <select id="loanTerm">
+            <option value="36">36 months (3 years)</option>
+            <option value="48">48 months (4 years)</option>
+            <option value="60" selected>60 months (5 years)</option>
+            <option value="72">72 months (6 years)</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Auto loan payment summary">
+        <h2>Estimated Payment Breakdown</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Estimated Monthly Payment</div>
+          <div id="out-monthly-payment" class="highlight-value">$587.31/mo</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Total Financed Amount</div>
+            <div id="out-loan-amount" class="value">$30,080.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Total Interest Paid</div>
+            <div id="out-total-interest" class="value">$5,158.60</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Estimated Sales Tax</div>
+            <div id="out-sales-tax" class="value">$2,080.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Total Car Cost (All-In)</div>
+            <div id="out-total-cost" class="value">$39,238.60</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap" aria-label="Loan principal versus interest breakdown">
+          <div class="stacked-bar">
+            <div id="bar-loan-principal" class="bar-principal" style="width: 85%;"></div>
+            <div id="bar-loan-interest" class="bar-interest" style="width: 15%;"></div>
+          </div>
+          <div class="bar-legend">
+            <span><span class="dot" style="background: var(--accent);"></span>Loan Principal</span>
+            <span><span class="dot" style="background: var(--primary);"></span>Total Interest</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan Term</th>
+                <th>Monthly Payment</th>
+                <th>Total Interest</th>
+                <th>Total Financed Paid</th>
+              </tr>
+            </thead>
+            <tbody id="loan-comparison-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>How U.S. Auto Loan Payments Are Calculated</h2>
+      <p>Auto dealers and banks use standard amortizing loan math based on your financed principal (vehicle price plus sales tax minus down payment and trade-in), APR, and term in months.</p>
+      <div class="faq-item">
+        <h3>What is the 20/4/10 car buying rule?</h3>
+        <p>Many personal finance planners recommend putting at least <strong>20% down</strong>, financing for no longer than <strong>4 years (48 months)</strong>, and keeping total monthly vehicle expenses (payment + insurance) under <strong>10%</strong> of gross monthly income.</p>
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="rent-affordability.html">Rent Affordability Calculator</a>
+        <a class="btn btn-secondary" href="hourly-to-salary.html">Hourly to Salary Calculator</a>
+        <a class="btn btn-secondary" href="percentage-calculator.html">Discount &amp; Tax Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Auto Loan Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="rent-affordability.html">Rent Budget</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>

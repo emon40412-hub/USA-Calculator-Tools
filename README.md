@@ -4,15 +4,15 @@ A zero-dependency static HTML/CSS/JavaScript calculator suite built for U.S. sea
 
 ## Included Pages
 - `index.html` — Calculator directory with instant search filter
-- `hourly-to-salary.html` — Hourly wage to annual/monthly/bi-weekly/weekly pay + overtime
+- `hourly-to-salary.html` — Hourly wage to annual/monthly/bi-weekly/weekly pay + overtime + $15–$60/hr reference chart
+- `rent-affordability.html` — Rent budget via 30% rule, 40x landlord cap & DTI
+- `auto-loan.html` — U.S. car loan payment, sales tax & 36–72 month comparison
 - `freelance-rate.html` — Freelance hourly & day rate planner
+- `compound-interest.html` — Compound savings growth, Rule of 72 & year-by-year schedule
 - `tip-calculator.html` — U.S. tip presets & bill splitter (with pre-tax option)
-- `compound-interest.html` — Compound savings growth + year-by-year schedule
 - `percentage-calculator.html` — Percentage solvers + retail discount & sales tax
-- `about.html` & `privacy.html` — Trust & policy pages
-- `robots.txt` & `sitemap.xml` — SEO files (replace `YOUR-DOMAIN` with your live URL)
+- `about.html`, `privacy.html`, `404.html`, `.nojekyll`, `robots.txt` & `sitemap.xml`
 
 ## Free Deployment Options
-1. **GitHub Pages (Free):** Push this folder to a new public GitHub repository, open **Settings → Pages**, set Branch to `main` / `/ (root)`, and save.
-2. **Cloudflare Pages (Free):** Connect the GitHub repository in Cloudflare Pages (build command empty, output directory `/`) for automatic updates on every `git push` and fast U.S. edge caching.
-3. **Google Search Console:** Replace `YOUR-DOMAIN` in `robots.txt` and `sitemap.xml` with your live URL, then submit `sitemap.xml` in Google Search Console.
+- **GitHub Pages:** Live at `https://emon40412-hub.github.io/USA-Calculator-Tools/`
+- **Cloudflare Pages:** Connect the same GitHub repository (empty build command, `/` output directory) for Cloudflare U.S. edge caching and free Web Analytics.

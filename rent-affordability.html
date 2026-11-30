@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Affordability Calculator (30% &amp; 40x Rule) — QuickCalc US</title>
+  <meta name="description" content="Calculate how much rent you can afford in the U.S. based on your annual salary, the classic 30% income rule, the 40x landlord requirement, and monthly debt.">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/rent-affordability.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "U.S. Rent Affordability Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much rent can I afford on a $65,000 salary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using the standard 30% gross income rule, a $65,000 annual salary ($5,416.67/month) supports up to $1,625 per month in rent. In cities using the 40x rule, landlords typically look for $1,625 or less."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 40x rent rule used by U.S. landlords?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many landlords in cities like New York, Boston, and San Francisco require your gross annual income to be at least 40 times the monthly rent—equivalent to spending 30% of gross income."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="rent-affordability">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="rent-affordability.html" aria-current="page">Rent Budget</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="compound-interest.html">Savings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Rent Affordability Calculator</div>
+    <h1 class="page-title">U.S. Rent Affordability Calculator</h1>
+    <p class="page-lead">Find a comfortable monthly apartment budget using the 30% income guideline, 40x landlord approval cap, and existing monthly debt.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Income and debt inputs">
+        <h2>Income &amp; Budget Rule</h2>
+        <div class="field-group">
+          <label for="annualIncome">Annual Gross Salary ($ USD)</label>
+          <input id="annualIncome" type="number" min="0" step="1000" value="65000">
+          <div class="preset-row" aria-label="Common salary presets">
+            <button class="preset-btn" type="button" data-preset-target="annualIncome" data-preset-value="45000">$45k</button>
+            <button class="preset-btn active" type="button" data-preset-target="annualIncome" data-preset-value="65000">$65k</button>
+            <button class="preset-btn" type="button" data-preset-target="annualIncome" data-preset-value="85000">$85k</button>
+            <button class="preset-btn" type="button" data-preset-target="annualIncome" data-preset-value="110000">$110k</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="monthlyDebts">Monthly Debt Payments ($)</label>
+            <input id="monthlyDebts" type="number" min="0" step="50" value="350">
+            <div class="hint">Car payment, student loans, credit cards.</div>
+          </div>
+          <div class="field-group">
+            <label for="rentRatio">Target Rent Share (%)</label>
+            <input id="rentRatio" type="number" min="5" max="70" step="1" value="30">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset-target="rentRatio" data-preset-value="25">25%</button>
+              <button class="preset-btn active" type="button" data-preset-target="rentRatio" data-preset-value="30">30%</button>
+              <button class="preset-btn" type="button" data-preset-target="rentRatio" data-preset-value="35">35%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Recommended rent budget">
+        <h2>Estimated Rent Limit</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Recommended Max Rent</div>
+          <div id="out-max-rent" class="highlight-value">$1,625.00/mo</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Monthly Gross Income</div>
+            <div id="out-monthly-gross" class="value">$5,416.67</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Conservative (25% Rule)</div>
+            <div id="out-conservative" class="value">$1,354.17</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">40x Landlord Income Cap</div>
+            <div id="out-40x" class="value">$1,625.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Debt-Adjusted 36% Cap</div>
+            <div id="out-dti" class="value">$1,600.00</div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:0.85rem;">Remaining gross income after rent &amp; debt: <strong id="out-remaining">$3,441.67</strong>/mo (before taxes &amp; utilities).</p>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>Quick U.S. Salary-to-Rent Reference Table (30% Rule)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Annual Gross Income</th>
+              <th>Conservative (25%)</th>
+              <th>Standard (30% / 40x)</th>
+              <th>Stretch (35%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>$40,000 / yr</td><td>$833 / mo</td><td><strong>$1,000 / mo</strong></td><td>$1,167 / mo</td></tr>
+            <tr><td>$50,000 / yr</td><td>$1,042 / mo</td><td><strong>$1,250 / mo</strong></td><td>$1,458 / mo</td></tr>
+            <tr><td>$60,000 / yr</td><td>$1,250 / mo</td><td><strong>$1,500 / mo</strong></td><td>$1,750 / mo</td></tr>
+            <tr><td>$75,000 / yr</td><td>$1,563 / mo</td><td><strong>$1,875 / mo</strong></td><td>$2,188 / mo</td></tr>
+            <tr><td>$90,000 / yr</td><td>$1,875 / mo</td><td><strong>$2,250 / mo</strong></td><td>$2,625 / mo</td></tr>
+            <tr><td>$120,000 / yr</td><td>$2,500 / mo</td><td><strong>$3,000 / mo</strong></td><td>$3,500 / mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the 30% rule include utilities?</h3>
+        <p>Many financial planners recommend keeping combined rent plus core utilities (electric, gas, water, internet) near 30% of gross income if possible.</p>
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="hourly-to-salary.html">Convert Hourly Pay to Salary</a>
+        <a class="btn btn-secondary" href="auto-loan.html">Auto Loan Calculator</a>
+        <a class="btn btn-secondary" href="compound-interest.html">Savings Growth Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Rent Affordability Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>
