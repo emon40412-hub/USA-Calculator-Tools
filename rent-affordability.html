@@ -77,6 +77,7 @@
         <div class="field-group">
           <label for="annualIncome">Annual Gross Salary ($ USD)</label>
           <input id="annualIncome" type="number" min="0" step="1000" value="65000">
+          <input type="range" data-sync="annualIncome" min="20000" max="250000" step="1000" value="65000" aria-label="Annual salary slider">
           <div class="preset-row" aria-label="Common salary presets">
             <button class="preset-btn" type="button" data-preset-target="annualIncome" data-preset-value="45000">$45k</button>
             <button class="preset-btn active" type="button" data-preset-target="annualIncome" data-preset-value="65000">$65k</button>
@@ -133,6 +134,7 @@
             <div id="out-dti" class="value">$1,600.00</div>
           </div>
         </div>
+        <div id="donut-chart" class="chart-box"></div>
         <p class="hint" style="margin-top:0.85rem;">Remaining gross income after rent &amp; debt: <strong id="out-remaining">$3,441.67</strong>/mo (before taxes &amp; utilities).</p>
       </section>
     </div>

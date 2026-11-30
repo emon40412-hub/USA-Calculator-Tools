@@ -257,16 +257,259 @@
     };
   }
 
+  /**
+   * Safe recursive-descent math expression evaluator (no eval / Function).
+   * Supports +, -, *, /, %, ^, parentheses, pi, e, and sqrt/sin/cos/tan/log/ln.
+   */
+  function evaluateCalcExpression(raw) {
+    const normalized = String(raw || "")
+      .replace(/×/g, "*")
+      .replace(/÷/g, "/")
+      .replace(/−/g, "-")
+      .replace(/π/g, "pi")
+      .replace(/\s+/g, "");
+    if (!normalized) return null;
+
+    const tokens = [];
+    let i = 0;
+    while (i < normalized.length) {
+      const ch = normalized[i];
+      if ((ch >= "0" && ch <= "9") || ch === ".") {
+        let numStr = "";
+        let dots = 0;
+        while (i < normalized.length && ((normalized[i] >= "0" && normalized[i] <= "9") || normalized[i] === ".")) {
+          if (normalized[i] === ".") dots += 1;
+          if (dots > 1) return null;
+          numStr += normalized[i];
+          i += 1;
+        }
+        const val = parseFloat(numStr);
+        if (!Number.isFinite(val)) return null;
+        tokens.push({ type: "num", value: val });
+      } else if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z")) {
+        let id = "";
+        while (i < normalized.length && /[a-zA-Z]/.test(normalized[i])) {
+          id += normalized[i].toLowerCase();
+          i += 1;
+        }
+        if (id === "pi") {
+          tokens.push({ type: "num", value: Math.PI });
+        } else if (id === "e") {
+          tokens.push({ type: "num", value: Math.E });
+        } else {
+          tokens.push({ type: "fn", value: id });
+        }
+      } else if ("+-*/%^()".includes(ch)) {
+        tokens.push({ type: "op", value: ch });
+        i += 1;
+      } else {
+        return null;
+      }
+    }
+
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const consume = () => tokens[pos++];
+
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+        const op = consume().value;
+        const right = parseTerm();
+        left = op === "+" ? left + right : left - right;
+      }
+      return left;
+    }
+
+    function parseTerm() {
+      let left = parsePower();
+      while (peek() && peek().type === "op" && (peek().value === "*" || peek().value === "/" || peek().value === "%")) {
+        const op = consume().value;
+        const right = parsePower();
+        if (op === "*") left *= right;
+        else if (op === "/") {
+          if (right === 0) throw new Error("Division by zero");
+          left /= right;
+        } else {
+          if (right === 0) throw new Error("Division by zero");
+          left %= right;
+        }
+      }
+      return left;
+    }
+
+    function parsePower() {
+      const base = parseUnary();
+      if (peek() && peek().type === "op" && peek().value === "^") {
+        consume();
+        return Math.pow(base, parsePower());
+      }
+      return base;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+        const op = consume().value;
+        const val = parseUnary();
+        return op === "-" ? -val : val;
+      }
+      return parsePrimary();
+    }
+
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) throw new Error("Unexpected end");
+      if (tok.type === "num") {
+        consume();
+        return tok.value;
+      }
+      if (tok.type === "fn") {
+        consume();
+        if (!peek() || peek().value !== "(") throw new Error("Expected (");
+        consume();
+        const arg = parseExpr();
+        if (!peek() || peek().value !== ")") throw new Error("Expected )");
+        consume();
+        if (tok.value === "sqrt") return Math.sqrt(arg);
+        if (tok.value === "sin") return Math.sin((arg * Math.PI) / 180);
+        if (tok.value === "cos") return Math.cos((arg * Math.PI) / 180);
+        if (tok.value === "tan") return Math.tan((arg * Math.PI) / 180);
+        if (tok.value === "log") return Math.log10(arg);
+        if (tok.value === "ln") return Math.log(arg);
+        throw new Error("Unknown fn");
+      }
+      if (tok.type === "op" && tok.value === "(") {
+        consume();
+        const val = parseExpr();
+        if (!peek() || peek().value !== ")") throw new Error("Expected )");
+        consume();
+        return val;
+      }
+      throw new Error("Unexpected token");
+    }
+
+    try {
+      const result = parseExpr();
+      if (pos !== tokens.length || !Number.isFinite(result)) return null;
+      return Math.round(result * 1e10) / 1e10;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function initDigitalPad() {
+    const exprEl = document.getElementById("pad-expr");
+    const resEl = document.getElementById("pad-result");
+    const historyEl = document.getElementById("pad-history");
+    const copyBtn = document.getElementById("pad-copy-btn");
+    if (!exprEl || !resEl) return;
+
+    let expr = "25 * 40 * 52";
+    const history = [];
+
+    const renderPad = () => {
+      exprEl.textContent = expr || "0";
+      const val = evaluateCalcExpression(expr);
+      resEl.textContent = val === null ? (expr ? "…" : "0") : val.toLocaleString("en-US", { maximumFractionDigits: 8 });
+      if (historyEl) {
+        historyEl.innerHTML = history.length
+          ? history
+              .map(
+                (item, idx) =>
+                  `<button class="history-item" type="button" data-history-idx="${idx}">
+                    <div class="h-expr">${item.expr} =</div>
+                    <div class="h-res">${item.result}</div>
+                  </button>`
+              )
+              .join("")
+          : '<div class="hint">Recent calculations will appear here. Tap any item to reuse it.</div>';
+      }
+    };
+
+    const appendToken = (val) => {
+      if (expr === "0" && /^[0-9]$/.test(val)) {
+        expr = val;
+      } else {
+        expr += val;
+      }
+      renderPad();
+    };
+
+    const padRoot = document.getElementById("digital-pad-root");
+    if (padRoot) {
+      padRoot.addEventListener("click", (e) => {
+        const histBtn = e.target.closest("[data-history-idx]");
+        if (histBtn) {
+          const item = history[parseInt(histBtn.dataset.historyIdx, 10)];
+          if (item) {
+            expr = String(item.rawResult);
+            renderPad();
+          }
+          return;
+        }
+        const keyBtn = e.target.closest("[data-pad-key]");
+        if (!keyBtn) return;
+        const action = keyBtn.dataset.padKey;
+        if (action === "AC") {
+          expr = "";
+          renderPad();
+        } else if (action === "BACK") {
+          expr = expr.slice(0, -1);
+          renderPad();
+        } else if (action === "=") {
+          const val = evaluateCalcExpression(expr);
+          if (val !== null) {
+            const formatted = val.toLocaleString("en-US", { maximumFractionDigits: 8 });
+            history.unshift({ expr, result: formatted, rawResult: val });
+            if (history.length > 6) history.pop();
+            expr = String(val);
+            renderPad();
+          }
+        } else if (action === "SQ") {
+          const val = evaluateCalcExpression(expr);
+          if (val !== null) {
+            expr = String(Math.round(val * val * 1e10) / 1e10);
+            renderPad();
+          }
+        } else if (action === "INV") {
+          const val = evaluateCalcExpression(expr);
+          if (val !== null && val !== 0) {
+            expr = String(Math.round((1 / val) * 1e10) / 1e10);
+            renderPad();
+          }
+        } else if (action === "NEG") {
+          const val = evaluateCalcExpression(expr);
+          if (val !== null) {
+            expr = String(-val);
+            renderPad();
+          }
+        } else {
+          appendToken(action);
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        window.CalcCommon.copySummary(resEl.textContent, copyBtn);
+      });
+    }
+
+    renderPad();
+  }
+
   // Browser DOM Initializers
-  function initBrowserPage() {
+  function initCalculatorByType(calcType) {
     if (typeof document === "undefined" || typeof window === "undefined" || !window.CalcCommon) {
       return;
     }
 
-    const { formatUSD, formatNumber, readNumber, setText, bindCalculator } = window.CalcCommon;
-    const calcType = document.body.dataset.calc;
+    const { formatUSD, formatCompactUSD, formatNumber, readNumber, setText, renderDonutChart, renderGrowthChart, bindCalculator } =
+      window.CalcCommon;
 
-    if (calcType === "hourly-to-salary") {
+    if (calcType === "digital-pad") {
+      initDigitalPad();
+    } else if (calcType === "hourly-to-salary") {
       bindCalculator({
         inputIds: ["hourlyRate", "hoursPerWeek", "weeksPerYear", "overtimeHours", "overtimeMultiplier"],
         defaults: {
@@ -301,6 +544,18 @@
           setText("out-daily", formatUSD(res.daily));
           setText("out-hours", `${formatNumber(res.totalHoursPerYear, 0)} hrs/yr`);
           setText("out-effective", `${formatUSD(res.effectiveHourly)}/hr`);
+
+          const annualReg = res.regularWeekly * weeksPerYear;
+          const annualOT = res.overtimeWeekly * weeksPerYear;
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Regular Pay", value: annualReg, color: "var(--accent)" },
+              { label: "Overtime Pay", value: annualOT, color: "var(--primary)" },
+            ],
+            "Annual Gross",
+            formatCompactUSD(res.annual)
+          );
 
           return `Hourly to Salary Estimate: ${formatUSD(hourlyRate)}/hr (${hoursPerWeek} hrs/wk, ${weeksPerYear} wks/yr) = ${formatUSD(res.annual)}/year | ${formatUSD(res.monthly)}/month | ${formatUSD(res.biweekly)} bi-weekly.`;
         },
@@ -340,6 +595,17 @@
           setText("out-taxes", formatUSD(res.estimatedTaxes));
           setText("out-hours", `${formatNumber(res.totalBillableHours, 0)} hrs`);
 
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Take-Home Net", value: targetAnnualNet, color: "var(--primary)" },
+              { label: "Tax Reserve", value: res.estimatedTaxes, color: "var(--accent-2)" },
+              { label: "Business Expenses", value: annualExpenses, color: "var(--accent)" },
+            ],
+            "Gross Target",
+            formatCompactUSD(res.grossRevenueNeeded)
+          );
+
           return `Freelance Rate Target: ${formatUSD(res.hourlyRate)}/hr (${formatUSD(res.dayRate)}/day) to net ${formatUSD(targetAnnualNet)}/yr across ${formatNumber(res.totalBillableHours, 0)} billable hours.`;
         },
       });
@@ -376,6 +642,16 @@
           setText("out-tip-total", formatUSD(res.tipTotal));
           setText("out-grand-total", formatUSD(res.grandTotal));
           setText("out-tip-base", formatUSD(res.tipBase));
+
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Bill Amount", value: billAmount, color: "var(--accent)" },
+              { label: "Total Tip", value: res.tipTotal, color: "var(--primary)" },
+            ],
+            "Per Person",
+            formatUSD(res.totalPerPerson)
+          );
 
           return `Tip Split: Bill ${formatUSD(billAmount)} + ${formatNumber(tipPercent, 1)}% tip (${formatUSD(res.tipTotal)}) = ${formatUSD(res.grandTotal)} total (${formatUSD(res.totalPerPerson)} per person for ${res.people}).`;
         },
@@ -422,6 +698,18 @@
           const barInterest = document.getElementById("bar-interest");
           if (barContrib) barContrib.style.width = `${contribPct.toFixed(1)}%`;
           if (barInterest) barInterest.style.width = `${interestPct.toFixed(1)}%`;
+
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Initial Deposit", value: Math.min(principal, res.totalContributions), color: "var(--accent-2)" },
+              { label: "Monthly Deposits", value: Math.max(0, res.totalContributions - principal), color: "var(--accent)" },
+              { label: "Interest Earned", value: res.totalInterest, color: "var(--primary)" },
+            ],
+            "Future Value",
+            formatCompactUSD(res.endingBalance)
+          );
+          renderGrowthChart("growth-chart", res.schedule);
 
           const tbody = document.getElementById("schedule-body");
           if (tbody) {
@@ -532,6 +820,17 @@
           setText("out-dti", formatUSD(res.dtiAdjustedCap));
           setText("out-remaining", formatUSD(res.remainingBeforeTax));
 
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Target Rent", value: res.recommendedRent, color: "var(--primary)" },
+              { label: "Monthly Debts", value: monthlyDebts, color: "var(--accent-2)" },
+              { label: "Remaining Gross", value: res.remainingBeforeTax, color: "var(--accent)" },
+            ],
+            "Monthly Gross",
+            formatCompactUSD(res.monthlyGross)
+          );
+
           return `Rent Budget (${rentRatioPct}% of ${formatUSD(annualGrossIncome)}/yr): Up to ${formatUSD(res.recommendedRent)}/mo | 40x Landlord Cap: ${formatUSD(res.fortyXLandlordCap)}/mo | Debt-Adjusted 36% Cap: ${formatUSD(res.dtiAdjustedCap)}/mo.`;
         },
       });
@@ -578,6 +877,17 @@
           if (barPrincipal) barPrincipal.style.width = `${principalPct.toFixed(1)}%`;
           if (barInterest) barInterest.style.width = `${interestPct.toFixed(1)}%`;
 
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Loan Principal", value: res.loanPrincipal, color: "var(--accent)" },
+              { label: "Total Interest", value: res.totalInterest, color: "var(--primary)" },
+              { label: "Upfront Down/Trade", value: res.upfront, color: "var(--accent-2)" },
+            ],
+            "All-In Cost",
+            formatCompactUSD(res.totalVehicleCost)
+          );
+
           const tbody = document.getElementById("loan-comparison-body");
           if (tbody) {
             tbody.innerHTML = res.termComparisons
@@ -598,6 +908,14 @@
     }
   }
 
+  function initBrowserPage() {
+    if (typeof document === "undefined") return;
+    const calcType = document.body.dataset.calc;
+    if (calcType && calcType !== "hub") {
+      initCalculatorByType(calcType);
+    }
+  }
+
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", initBrowserPage);
   }
@@ -610,5 +928,7 @@
     calculatePercentages,
     calculateRentAffordability,
     calculateAutoLoan,
+    evaluateCalcExpression,
+    initCalculatorByType,
   };
 });

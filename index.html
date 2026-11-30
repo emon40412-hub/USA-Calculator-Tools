@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickCalc US — Free US Paycheck, Freelance &amp; Everyday Calculators</title>
-  <meta name="description" content="Fast, free, privacy-friendly calculators built for U.S. wages, freelance rates, restaurant tips, compound savings, and everyday discounts. Runs 100% in your browser.">
-  <meta property="og:title" content="QuickCalc US — Free Financial &amp; Utility Calculators">
-  <meta property="og:description" content="Instant U.S. hourly-to-salary, freelance rate, tip split, compound interest, and percentage calculators.">
+  <title>QuickCalc US — Modern U.S. Financial, Paycheck &amp; Smart Calculators</title>
+  <meta name="description" content="Fast, modern, browser-based calculators built for U.S. wages, rent budgets, auto loans, freelance rates, compound savings, restaurant tips, and everyday math.">
+  <meta property="og:title" content="QuickCalc US — Modern Financial &amp; Smart Calculators">
+  <meta property="og:description" content="Interactive U.S. paycheck, rent, auto loan, compound growth, freelance rate, and scientific calculators with live charts.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -16,7 +16,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "QuickCalc US",
-    "description": "Free online financial and everyday utility calculators for U.S. users.",
+    "description": "Free interactive financial, scientific, and everyday utility calculators for U.S. users.",
     "inLanguage": "en-US"
   }
   </script>
@@ -30,11 +30,11 @@
         <span class="brand-badge">US</span>
       </a>
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">All Tools</a>
+        <a href="index.html" aria-current="page">App Hub</a>
         <a href="hourly-to-salary.html">Salary</a>
         <a href="rent-affordability.html">Rent Budget</a>
         <a href="auto-loan.html">Auto Loan</a>
@@ -49,94 +49,137 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Free U.S. Paycheck, Freelance &amp; Savings Calculators</h1>
-      <p>Instant, transparent math for everyday American finances. Zero sign-ups, zero fees, and every calculation runs locally right in your browser.</p>
-      <div class="search-box">
-        <label for="tool-search" class="hidden">Filter calculators</label>
-        <input id="tool-search" type="search" placeholder="Search calculators (e.g. salary, rent, car loan, freelance, tip, savings)...">
+      <div class="hero-top">
+        <div>
+          <span class="hero-eyebrow">Interactive U.S. Fintech Suite</span>
+          <h1>Smart Paycheck, Loan &amp; Savings Calculators</h1>
+          <p>Switch tools instantly with zero page reloads. Drag sliders, watch live visual charts update in real time, or open the built-in Scientific Keypad.</p>
+        </div>
+        <div class="search-box">
+          <label for="tool-search" class="hidden">Filter calculators</label>
+          <input id="tool-search" type="search" placeholder="Search tools (salary, rent, loan, keypad, tip)...">
+        </div>
       </div>
     </section>
 
-    <section aria-label="Available calculators">
+    <section aria-label="Interactive calculator workspace">
+      <div id="spa-tab-bar" class="app-tabs" role="tablist" aria-label="Calculator tabs"></div>
+      <div id="spa-workspace"></div>
+    </section>
+
+    <section aria-label="Full SEO guides and standalone tools">
+      <h2 style="margin: 2rem 0 0.25rem; font-size: 1.25rem;">All Calculators &amp; Reference Guides</h2>
+      <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">Launch any tool directly inside the workspace above or open its dedicated reference guide page.</p>
       <div class="card-grid">
+        <article class="tool-card" data-tool-card data-keywords="scientific digital keypad math expression history sqrt log sin cos">
+          <div>
+            <span class="tool-tag">Smart Pad</span>
+            <h3>Digital &amp; Scientific Keypad</h3>
+            <p>Modern touch-friendly calculator with trig, powers, square roots, percentages, and clickable history tape.</p>
+          </div>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="digital-pad">Launch Keypad</button>
+          </div>
+        </article>
+
         <article class="tool-card" data-tool-card data-keywords="hourly salary wage paycheck overtime annual biweekly income">
           <div>
             <span class="tool-tag">Paycheck</span>
-            <h2>Hourly to Salary Calculator</h2>
-            <p>Convert any U.S. hourly wage into annual, monthly, bi-weekly, and weekly pay—including optional 1.5x overtime.</p>
+            <h3>Hourly to Salary Calculator</h3>
+            <p>Convert U.S. hourly wages to annual, monthly, bi-weekly, and weekly pay with 1.5x overtime and wage chart.</p>
           </div>
-          <a class="btn btn-primary" href="hourly-to-salary.html">Open Calculator</a>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="hourly-to-salary">Open Tab</button>
+            <a class="btn btn-secondary" href="hourly-to-salary.html">Guide</a>
+          </div>
         </article>
 
-        <article class="tool-card" data-tool-card data-keywords="rent apartment affordability 30 percent rule 40x income housing">
+        <article class="tool-card" data-tool-card data-keywords="compound interest savings apy investment growth schedule rule of 72">
           <div>
-            <span class="tool-tag">Housing</span>
-            <h2>Rent Affordability Calculator</h2>
-            <p>Find out how much apartment rent you can afford using the 30% rule, 40x landlord cap, and monthly debts.</p>
+            <span class="tool-tag">Savings</span>
+            <h3>Compound Interest Calculator</h3>
+            <p>Project investment growth with interactive growth bar &amp; donut charts, Rule of 72, and yearly schedule.</p>
           </div>
-          <a class="btn btn-primary" href="rent-affordability.html">Open Calculator</a>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="compound-interest">Open Tab</button>
+            <a class="btn btn-secondary" href="compound-interest.html">Guide</a>
+          </div>
         </article>
 
         <article class="tool-card" data-tool-card data-keywords="auto car loan monthly payment apr financing 36 48 60 72 months">
           <div>
             <span class="tool-tag">Auto</span>
-            <h2>Auto Loan Payment Calculator</h2>
-            <p>Estimate monthly car payments with sales tax and compare 36, 48, 60, and 72-month terms side by side.</p>
+            <h3>Auto Loan Payment Calculator</h3>
+            <p>Calculate monthly car payments, sales tax, interest breakdown chart, and compare 36–72 month terms.</p>
           </div>
-          <a class="btn btn-primary" href="auto-loan.html">Open Calculator</a>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="auto-loan">Open Tab</button>
+            <a class="btn btn-secondary" href="auto-loan.html">Guide</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-tool-card data-keywords="rent apartment affordability 30 percent rule 40x income housing">
+          <div>
+            <span class="tool-tag">Housing</span>
+            <h3>Rent Affordability Calculator</h3>
+            <p>Find safe monthly apartment rent via the 30% rule, 40x landlord cap, and debt-to-income ratio.</p>
+          </div>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="rent-affordability">Open Tab</button>
+            <a class="btn btn-secondary" href="rent-affordability.html">Guide</a>
+          </div>
         </article>
 
         <article class="tool-card" data-tool-card data-keywords="freelance consultant hourly day rate contractor tax expenses">
           <div>
             <span class="tool-tag">Freelance</span>
-            <h2>Freelance Hourly Rate Calculator</h2>
-            <p>Find the exact hourly and day rate to charge based on your income goal, business expenses, taxes, and billable hours.</p>
+            <h3>Freelance Hourly Rate Calculator</h3>
+            <p>Set profitable hourly and day rates accounting for business overhead, tax reserve, and billable hours.</p>
           </div>
-          <a class="btn btn-primary" href="freelance-rate.html">Open Calculator</a>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="freelance-rate">Open Tab</button>
+            <a class="btn btn-secondary" href="freelance-rate.html">Guide</a>
+          </div>
         </article>
 
         <article class="tool-card" data-tool-card data-keywords="tip restaurant bill split gratuity pre tax subtotal">
           <div>
             <span class="tool-tag">Dining</span>
-            <h2>U.S. Tip &amp; Bill Split Calculator</h2>
-            <p>Quickly calculate 15%, 18%, 20%, or custom restaurant tips, split checks evenly, and choose pre-tax or total tipping.</p>
+            <h3>U.S. Tip &amp; Bill Split Calculator</h3>
+            <p>Split dining checks evenly with 15%–25% U.S. tipping presets and optional pre-tax tipping.</p>
           </div>
-          <a class="btn btn-primary" href="tip-calculator.html">Open Calculator</a>
-        </article>
-
-        <article class="tool-card" data-tool-card data-keywords="compound interest savings apy investment growth schedule">
-          <div>
-            <span class="tool-tag">Savings</span>
-            <h2>Compound Interest Calculator</h2>
-            <p>Project savings or investment growth over time with monthly deposits, compounding frequency, and a year-by-year table.</p>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="tip-calculator">Open Tab</button>
+            <a class="btn btn-secondary" href="tip-calculator.html">Guide</a>
           </div>
-          <a class="btn btn-primary" href="compound-interest.html">Open Calculator</a>
         </article>
 
         <article class="tool-card" data-tool-card data-keywords="percentage discount sale price sales tax increase decrease">
           <div>
             <span class="tool-tag">Shopping &amp; Math</span>
-            <h2>Percentage &amp; Discount Calculator</h2>
-            <p>Solve percentages, percent change, store discounts, and U.S. sales tax totals in seconds on a single screen.</p>
+            <h3>Percentage &amp; Discount Calculator</h3>
+            <p>Solve everyday percentages, percent change, store sale discounts, and U.S. sales tax totals.</p>
           </div>
-          <a class="btn btn-primary" href="percentage-calculator.html">Open Calculator</a>
+          <div class="action-row" style="margin-top:0;">
+            <button class="btn btn-primary" type="button" data-open-tab="percentage-calculator">Open Tab</button>
+            <a class="btn btn-secondary" href="percentage-calculator.html">Guide</a>
+          </div>
         </article>
       </div>
-      <p id="empty-search" class="content-section hidden">No matching calculator found. Try searching for "salary", "freelance", "tip", "interest", or "discount".</p>
+      <p id="empty-search" class="content-section hidden">No matching calculator found. Try searching for "salary", "rent", "loan", "keypad", "tip", or "savings".</p>
     </section>
 
     <section class="content-section">
-      <h2>Why People Use QuickCalc US</h2>
-      <p>Most online financial calculators bury basic answers under pop-ups, slow scripts, and confusing forms. QuickCalc US focuses on fast, mobile-friendly tools tailored to standard U.S. conventions—such as 26 bi-weekly pay periods, 2,080 annual full-time hours, pre-tax tipping options, and APY compounding.</p>
+      <h2>Built for Speed, Privacy &amp; Clarity</h2>
       <div class="disclaimer">
-        <strong>Privacy &amp; Accuracy Note:</strong> All calculations run on your device using JavaScript. We do not collect, store, or transmit your financial inputs. Results are estimates for informational purposes only.
+        All calculations run locally in your browser using JavaScript. No personal financial inputs are stored or sent to a server. Results are informational estimates only.
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>QuickCalc US — Fast, client-side utility calculators.</span>
+      <span>QuickCalc US — Modern U.S. Fintech &amp; Everyday Calculators</span>
       <div class="footer-links">
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy Policy</a>
@@ -149,5 +192,7 @@
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+  <script src="assets/js/hub-app.js"></script>
 </body>
 </html>

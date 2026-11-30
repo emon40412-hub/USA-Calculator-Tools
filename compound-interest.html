@@ -54,11 +54,13 @@
         <div class="field-group">
           <label for="principal">Initial Deposit ($ USD)</label>
           <input id="principal" type="number" min="0" step="100" value="5000">
+          <input type="range" data-sync="principal" min="0" max="100000" step="500" value="5000" aria-label="Initial deposit slider">
         </div>
 
         <div class="field-group">
           <label for="monthlyContribution">Monthly Contribution ($ USD)</label>
           <input id="monthlyContribution" type="number" min="0" step="25" value="300">
+          <input type="range" data-sync="monthlyContribution" min="0" max="3000" step="25" value="300" aria-label="Monthly contribution slider">
         </div>
 
         <div class="field-row">
@@ -119,16 +121,8 @@
           </div>
         </div>
 
-        <div class="bar-wrap" aria-label="Contributions versus interest breakdown">
-          <div class="stacked-bar">
-            <div id="bar-contrib" class="bar-principal" style="width: 66%;"></div>
-            <div id="bar-interest" class="bar-interest" style="width: 34%;"></div>
-          </div>
-          <div class="bar-legend">
-            <span><span class="dot" style="background: var(--accent);"></span>Total Contributions</span>
-            <span><span class="dot" style="background: var(--primary);"></span>Compound Interest Earned</span>
-          </div>
-        </div>
+        <div id="growth-chart" class="chart-box"></div>
+        <div id="donut-chart" class="chart-box"></div>
 
         <div class="table-wrap">
           <table>

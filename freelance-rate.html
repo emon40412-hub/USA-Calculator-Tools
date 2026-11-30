@@ -54,6 +54,7 @@
         <div class="field-group">
           <label for="targetNet">Desired Annual Take-Home Income ($ USD)</label>
           <input id="targetNet" type="number" min="0" step="1000" value="75000">
+          <input type="range" data-sync="targetNet" min="20000" max="250000" step="2500" value="75000" aria-label="Target net income slider">
         </div>
 
         <div class="field-row">
@@ -121,6 +122,7 @@
             <div id="out-hours" class="value">1,200 hrs</div>
           </div>
         </div>
+        <div id="donut-chart" class="chart-box"></div>
       </section>
     </div>
 
