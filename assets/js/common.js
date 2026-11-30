@@ -323,7 +323,12 @@
         </div>
         <a class="btn btn-primary" href="${SPONSORED_PARTNER.url}" rel="sponsored noopener noreferrer">${SPONSORED_PARTNER.cta} &rarr;</a>
       `;
-      mainEl.appendChild(aside);
+      const anchor = document.getElementById("native-ad-slot");
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(aside, anchor.nextSibling);
+      } else {
+        mainEl.appendChild(aside);
+      }
     }
   }
 
