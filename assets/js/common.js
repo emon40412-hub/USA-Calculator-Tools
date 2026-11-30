@@ -265,6 +265,36 @@
     return runRender;
   }
 
+  const SPONSORED_PARTNER = {
+    url: "https://asiafilm.org/4/c039b7502ca95e3f47413a28ae082cd1",
+    badge: "Sponsored",
+    title: "Featured Partner Offer",
+    description: "QuickCalc US remains 100% free with support from our partners. Explore today's featured partner link.",
+    cta: "Visit Partner Offer",
+  };
+
+  function renderSponsoredBanner() {
+    if (!document.body.dataset.calc || document.getElementById("sponsored-slot")) {
+      return;
+    }
+    const mainEl = document.querySelector("main.container");
+    if (!mainEl) return;
+
+    const aside = document.createElement("aside");
+    aside.id = "sponsored-slot";
+    aside.className = "sponsored-card";
+    aside.setAttribute("aria-label", "Sponsored partner offer");
+    aside.innerHTML = `
+      <div class="sponsored-meta">
+        <span class="sponsored-badge">${SPONSORED_PARTNER.badge}</span>
+        <h3>${SPONSORED_PARTNER.title}</h3>
+        <p>${SPONSORED_PARTNER.description}</p>
+      </div>
+      <a class="btn btn-primary" href="${SPONSORED_PARTNER.url}" rel="sponsored noopener noreferrer">${SPONSORED_PARTNER.cta} &rarr;</a>
+    `;
+    mainEl.appendChild(aside);
+  }
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const btn = document.getElementById("theme-toggle");
@@ -301,6 +331,8 @@
         toggle.setAttribute("aria-expanded", String(expanded));
       });
     }
+
+    renderSponsoredBanner();
   }
 
   if (typeof document !== "undefined") {
