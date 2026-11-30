@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emon40412-hub.github.io/USA-Calculator-Tools/sitemap.xml

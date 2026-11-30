@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hourly to Salary Calculator (US) — QuickCalc US</title>
+  <meta name="description" content="Convert your U.S. hourly pay rate to annual salary, monthly, bi-weekly, weekly, and daily gross pay—including overtime hours and custom work weeks.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hourly to Salary Calculator (US)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is $25 an hour annually in the U.S.?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Working 40 hours per week for 52 weeks (2,080 hours), $25 per hour equals $52,000 per year before taxes, or $2,000 per bi-weekly paycheck."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is bi-weekly pay calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bi-weekly pay divides your estimated annual gross salary by 26 pay periods per year, which is the most common payroll schedule in the United States."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="hourly-to-salary">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html" aria-current="page">Hourly to Salary</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="tip-calculator.html">Tip Split</a>
+        <a href="compound-interest.html">Compound Interest</a>
+        <a href="percentage-calculator.html">Percentage</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Hourly to Salary Calculator</div>
+    <h1 class="page-title">Hourly to Salary Calculator (US)</h1>
+    <p class="page-lead">Convert an hourly wage into annual, monthly, bi-weekly, and weekly gross income—with support for unpaid time off and overtime.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Pay inputs">
+        <h2>Work Schedule &amp; Wage</h2>
+        <div class="field-group">
+          <label for="hourlyRate">Hourly Wage ($ USD)</label>
+          <input id="hourlyRate" type="number" min="0" step="0.25" value="25">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="hoursPerWeek">Regular Hours / Week</label>
+            <input id="hoursPerWeek" type="number" min="0" max="168" step="0.5" value="40">
+          </div>
+          <div class="field-group">
+            <label for="weeksPerYear">Paid Weeks / Year</label>
+            <input id="weeksPerYear" type="number" min="0" max="52" step="1" value="52">
+            <div class="hint">Use 50 if taking 2 unpaid weeks off.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="overtimeHours">Overtime Hours / Week</label>
+            <input id="overtimeHours" type="number" min="0" max="100" step="0.5" value="0">
+          </div>
+          <div class="field-group">
+            <label for="overtimeMultiplier">Overtime Rate Multiplier</label>
+            <select id="overtimeMultiplier">
+              <option value="1.5" selected>1.5x (Standard US Overtime)</option>
+              <option value="2">2.0x (Double Time)</option>
+              <option value="1">1.0x (Straight Time)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Salary breakdown">
+        <h2>Estimated Gross Income</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Annual Gross Salary</div>
+          <div id="out-annual" class="highlight-value">$52,000.00</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Monthly (12/yr)</div>
+            <div id="out-monthly" class="value">$4,333.33</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Bi-Weekly (26/yr)</div>
+            <div id="out-biweekly" class="value">$2,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Semi-Monthly (24/yr)</div>
+            <div id="out-semimonthly" class="value">$2,166.67</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Weekly Pay</div>
+            <div id="out-weekly" class="value">$1,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Daily (5-Day Week)</div>
+            <div id="out-daily" class="value">$200.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Effective Blended Rate</div>
+            <div id="out-effective" class="value">$25.00/hr</div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:0.85rem;">Total annual hours worked: <strong id="out-hours">2,080 hrs/yr</strong></p>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>How the Hourly-to-Salary Formula Works</h2>
+      <p>In the United States, a standard full-time schedule equals <strong>2,080 hours per year</strong> (40 hours/week &times; 52 weeks). If you receive paid vacation and holidays, keep Paid Weeks at 52. If you take unpaid time off, reduce Weeks per Year accordingly (for example, 50 weeks for two unpaid weeks off).</p>
+      <p><strong>Formula:</strong> <code>Annual Pay = ((Hourly Wage &times; Regular Hours) + (Hourly Wage &times; Overtime Multiplier &times; Overtime Hours)) &times; Paid Weeks</code></p>
+
+      <div class="faq-item">
+        <h3>How much is $25 an hour annually in the U.S.?</h3>
+        <p>At 40 hours per week for 52 weeks, $25 an hour comes to $52,000 per year before federal, state, and FICA payroll taxes, or $2,000 every two weeks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between bi-weekly and semi-monthly pay?</h3>
+        <p>Bi-weekly pay occurs every two weeks (26 paychecks per year, including two months with three paychecks). Semi-monthly pay occurs twice a month on fixed dates such as the 1st and 15th (24 paychecks per year).</p>
+      </div>
+      <div class="disclaimer">
+        These calculations show gross (pre-tax) income and do not account for federal income tax, state tax, Social Security, Medicare, or benefit deductions.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Hourly to Salary Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>

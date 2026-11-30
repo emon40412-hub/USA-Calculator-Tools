@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.S. Tip &amp; Bill Split Calculator — QuickCalc US</title>
+  <meta name="description" content="Calculate 15%, 18%, 20%, or custom restaurant tips in seconds, split the check between friends, and optionally tip on the pre-tax subtotal.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "U.S. Tip and Bill Split Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-calc="tip-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="tip-calculator.html" aria-current="page">Tip Split</a>
+        <a href="compound-interest.html">Compound Interest</a>
+        <a href="percentage-calculator.html">Percentage</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; U.S. Tip &amp; Bill Split Calculator</div>
+    <h1 class="page-title">U.S. Tip &amp; Bill Split Calculator</h1>
+    <p class="page-lead">Calculate gratuity with common U.S. tipping presets, split the check evenly across your table, and optionally exclude sales tax from the tip calculation.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Bill details">
+        <h2>Check Details</h2>
+        <div class="field-group">
+          <label for="billAmount">Total Bill ($ USD)</label>
+          <input id="billAmount" type="number" min="0" step="0.01" value="85">
+        </div>
+
+        <div class="field-group">
+          <label for="tipPercent">Tip Percentage (%)</label>
+          <input id="tipPercent" type="number" min="0" max="100" step="0.5" value="18">
+          <div class="preset-row" aria-label="Tip percentage presets">
+            <button class="preset-btn" type="button" data-tip-preset="15">15%</button>
+            <button class="preset-btn active" type="button" data-tip-preset="18">18%</button>
+            <button class="preset-btn" type="button" data-tip-preset="20">20%</button>
+            <button class="preset-btn" type="button" data-tip-preset="22">22%</button>
+            <button class="preset-btn" type="button" data-tip-preset="25">25%</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="peopleCount">Split Between (People)</label>
+            <input id="peopleCount" type="number" min="1" max="100" step="1" value="2">
+          </div>
+          <div class="field-group">
+            <label for="taxAmount">Sales Tax Included ($)</label>
+            <input id="taxAmount" type="number" min="0" step="0.01" value="6">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="checkbox-label">
+            <input id="tipBeforeTax" type="checkbox">
+            <span>Tip on pre-tax subtotal only</span>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Tip calculation">
+        <h2>Split Summary</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Total Per Person</div>
+          <div id="out-per-person" class="highlight-value">$50.15</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Tip Per Person</div>
+            <div id="out-tip-person" class="value">$7.65</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Total Tip</div>
+            <div id="out-tip-total" class="value">$15.30</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Grand Total (Bill + Tip)</div>
+            <div id="out-grand-total" class="value">$100.30</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Amount Tipped On</div>
+            <div id="out-tip-base" class="value">$85.00</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>Standard U.S. Tipping Etiquette</h2>
+      <p>For sit-down restaurant service in the United States, standard tipping typically ranges from <strong>15% to 20%</strong> of the pre-tax bill, with 20%+ common for standout service. For takeout or counter service, tipping is optional (often 0% to 10%).</p>
+      <div class="faq-item">
+        <h3>Should you tip before or after sales tax?</h3>
+        <p>Traditional etiquette bases the tip on the pre-tax food and drink subtotal. If you prefer tipping on the pre-tax amount, enter the receipt's sales tax and check "Tip on pre-tax subtotal only."</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — U.S. Tip &amp; Bill Split Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="percentage-calculator.html">Percentage &amp; Discount</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>

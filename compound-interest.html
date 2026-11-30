@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest &amp; Savings Calculator (US) — QuickCalc US</title>
+  <meta name="description" content="Calculate compound interest and savings growth with monthly contributions, daily/monthly/annual compounding, and a complete year-by-year breakdown table.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compound Interest and Savings Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-calc="compound-interest">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="tip-calculator.html">Tip Split</a>
+        <a href="compound-interest.html" aria-current="page">Compound Interest</a>
+        <a href="percentage-calculator.html">Percentage</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Compound Interest Calculator</div>
+    <h1 class="page-title">Compound Interest &amp; Savings Growth Calculator</h1>
+    <p class="page-lead">See how your savings or long-term investments can grow over time with regular monthly contributions and compound interest.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Savings parameters">
+        <h2>Savings Plan</h2>
+        <div class="field-group">
+          <label for="principal">Initial Deposit ($ USD)</label>
+          <input id="principal" type="number" min="0" step="100" value="5000">
+        </div>
+
+        <div class="field-group">
+          <label for="monthlyContribution">Monthly Contribution ($ USD)</label>
+          <input id="monthlyContribution" type="number" min="0" step="25" value="300">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="annualRate">Estimated Annual Rate (%)</label>
+            <input id="annualRate" type="number" min="0" max="50" step="0.1" value="7">
+          </div>
+          <div class="field-group">
+            <label for="years">Time Horizon (Years)</label>
+            <input id="years" type="number" min="1" max="100" step="1" value="10">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="compoundFreq">Compounding Frequency</label>
+          <select id="compoundFreq">
+            <option value="12" selected>Monthly (12x / year)</option>
+            <option value="365">Daily (365x / year)</option>
+            <option value="4">Quarterly (4x / year)</option>
+            <option value="1">Annually (1x / year)</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Projected savings growth">
+        <h2>Projected Future Value</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Estimated Ending Balance</div>
+          <div id="out-balance" class="highlight-value">$61,973.85</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Total Contributions</div>
+            <div id="out-contributions" class="value">$41,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Total Interest Earned</div>
+            <div id="out-interest" class="value">$20,973.85</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Effective Annual Yield</div>
+            <div id="out-apy" class="value">7.23% APY</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap" aria-label="Contributions versus interest breakdown">
+          <div class="stacked-bar">
+            <div id="bar-contrib" class="bar-principal" style="width: 66%;"></div>
+            <div id="bar-interest" class="bar-interest" style="width: 34%;"></div>
+          </div>
+          <div class="bar-legend">
+            <span><span class="dot" style="background: var(--accent);"></span>Total Contributions</span>
+            <span><span class="dot" style="background: var(--primary);"></span>Compound Interest Earned</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Contributions</th>
+                <th>Interest Earned</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>Understanding Compounding &amp; APY</h2>
+      <p>Compound interest earns returns not only on your initial deposit and ongoing monthly additions, but also on the interest already credited to your account. More frequent compounding (such as monthly or daily) produces a slightly higher effective annual yield (APY) than annual compounding at the same nominal rate.</p>
+      <div class="disclaimer">
+        Projections assume a constant annual rate and regular end-of-month contributions. Real-world savings yields and investment returns fluctuate and may be subject to taxes or account fees.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Compound Interest Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>

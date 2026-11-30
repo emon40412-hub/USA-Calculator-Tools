@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage &amp; Discount Calculator (US) — QuickCalc US</title>
+  <meta name="description" content="Solve everyday percentages, percentage increase or decrease, store discounts, and U.S. sales tax totals instantly in one place.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Percentage and Discount Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-calc="percentage-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="freelance-rate.html">Freelance Rate</a>
+        <a href="tip-calculator.html">Tip Split</a>
+        <a href="compound-interest.html">Compound Interest</a>
+        <a href="percentage-calculator.html" aria-current="page">Percentage</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Percentage &amp; Discount Calculator</div>
+    <h1 class="page-title">Percentage &amp; Discount Calculator</h1>
+    <p class="page-lead">Calculate common percentage questions, percent change, and U.S. retail sale prices with sales tax in real time.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="General percentage modes">
+        <h2>Quick Percentage Solvers</h2>
+
+        <div class="field-group">
+          <label>1. What is X% of Y?</label>
+          <div class="field-row">
+            <div>
+              <label for="pctOfPct" class="hint">Percentage (%)</label>
+              <input id="pctOfPct" type="number" step="any" value="20">
+            </div>
+            <div>
+              <label for="pctOfVal" class="hint">Of Value</label>
+              <input id="pctOfVal" type="number" step="any" value="150">
+            </div>
+          </div>
+          <div class="stat-box" style="margin-top:0.55rem;">
+            <div class="label">Result</div>
+            <div id="out-pct-of" class="value">30.00</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>2. X is what % of Y?</label>
+          <div class="field-row">
+            <div>
+              <label for="partVal" class="hint">Part (X)</label>
+              <input id="partVal" type="number" step="any" value="45">
+            </div>
+            <div>
+              <label for="wholeVal" class="hint">Whole (Y)</label>
+              <input id="wholeVal" type="number" step="any" value="200">
+            </div>
+          </div>
+          <div class="stat-box" style="margin-top:0.55rem;">
+            <div class="label">Percentage</div>
+            <div id="out-what-pct" class="value">22.50%</div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label>3. Percentage Increase / Decrease</label>
+          <div class="field-row">
+            <div>
+              <label for="fromVal" class="hint">From Value</label>
+              <input id="fromVal" type="number" step="any" value="80">
+            </div>
+            <div>
+              <label for="toVal" class="hint">To Value</label>
+              <input id="toVal" type="number" step="any" value="100">
+            </div>
+          </div>
+          <div class="stat-box" style="margin-top:0.55rem;">
+            <div class="label">Change</div>
+            <div id="out-pct-change" class="value">+25.00% (+20.00)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Discount and sales tax calculator">
+        <h2>Retail Discount &amp; U.S. Sales Tax</h2>
+        <div class="field-group">
+          <label for="origPrice">Original Price ($ USD)</label>
+          <input id="origPrice" type="number" min="0" step="0.01" value="120">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="discountPct">Discount (%)</label>
+            <input id="discountPct" type="number" min="0" max="100" step="0.5" value="25">
+          </div>
+          <div class="field-group">
+            <label for="salesTaxPct">Sales Tax (%)</label>
+            <input id="salesTaxPct" type="number" min="0" max="25" step="0.1" value="7.5">
+          </div>
+        </div>
+
+        <div class="highlight-result">
+          <div class="highlight-label">Final Checkout Price</div>
+          <div id="out-final-price" class="highlight-value">$96.75</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Sale Price (Before Tax)</div>
+            <div id="out-sale-price" class="value">$90.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">You Save</div>
+            <div id="out-savings" class="value">$30.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Estimated Sales Tax</div>
+            <div id="out-tax" class="value">$6.75</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Discount Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>How U.S. Store Discounts &amp; Sales Tax Are Calculated</h2>
+      <p>In most U.S. states, retail discounts are subtracted from the sticker price first, and state/local sales tax is applied to the discounted subtotal. Enter <code>0</code> in Sales Tax if you live in a sales-tax-free state such as Delaware, Montana, New Hampshire, or Oregon.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Percentage &amp; Discount Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="tip-calculator.html">Tip Split</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>

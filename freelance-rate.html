@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Hourly Rate Calculator (US) — QuickCalc US</title>
+  <meta name="description" content="Calculate the hourly and day rate you need to charge as a freelancer or independent contractor after accounting for expenses, taxes, and non-billable time.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Hourly Rate Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-calc="freelance-rate">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="freelance-rate.html" aria-current="page">Freelance Rate</a>
+        <a href="tip-calculator.html">Tip Split</a>
+        <a href="compound-interest.html">Compound Interest</a>
+        <a href="percentage-calculator.html">Percentage</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Freelance Hourly Rate Calculator</div>
+    <h1 class="page-title">Freelance Hourly Rate Calculator</h1>
+    <p class="page-lead">Determine what hourly and day rate you must charge to hit your take-home goal after accounting for business overhead, taxes, and non-billable hours.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Freelance targets">
+        <h2>Your Goals &amp; Overhead</h2>
+        <div class="field-group">
+          <label for="targetNet">Desired Annual Take-Home Income ($ USD)</label>
+          <input id="targetNet" type="number" min="0" step="1000" value="75000">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="annualExpenses">Annual Business Expenses ($)</label>
+            <input id="annualExpenses" type="number" min="0" step="250" value="6000">
+            <div class="hint">Software, laptop, health insurance, marketing.</div>
+          </div>
+          <div class="field-group">
+            <label for="taxRate">Estimated Tax Reserve (%)</label>
+            <input id="taxRate" type="number" min="0" max="80" step="1" value="25">
+            <div class="hint">U.S. contractors often set aside 25%&ndash;30%.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="billableHours">Billable Hours / Week</label>
+            <input id="billableHours" type="number" min="1" max="80" step="1" value="25">
+            <div class="hint">Admin, proposals &amp; sales aren't billable.</div>
+          </div>
+          <div class="field-group">
+            <label for="workingWeeks">Working Weeks / Year</label>
+            <input id="workingWeeks" type="number" min="1" max="52" step="1" value="48">
+            <div class="hint">Allows 4 weeks for vacation &amp; sick days.</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="Recommended freelance rates">
+        <h2>Recommended Billing Rate</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Minimum Hourly Rate</div>
+          <div id="out-hourly" class="highlight-value">$90.00/hr</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">8-Hour Day Rate</div>
+            <div id="out-day" class="value">$720.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Weekly Revenue Target</div>
+            <div id="out-weekly" class="value">$2,250.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Monthly Revenue Target</div>
+            <div id="out-monthly" class="value">$9,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Annual Gross Revenue</div>
+            <div id="out-gross" class="value">$108,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Estimated Tax Set-Aside</div>
+            <div id="out-taxes" class="value">$27,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Billable Hours / Year</div>
+            <div id="out-hours" class="value">1,200 hrs</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="content-section">
+      <h2>Why Freelancers Need a Higher Hourly Rate Than W-2 Employees</h2>
+      <p>A common mistake when moving from a salaried job to freelancing is dividing a target salary by 2,080 hours. Independent contractors pay self-employment taxes, fund their own paid time off and health benefits, and spend 25% to 40% of their week on non-billable work such as client outreach, invoicing, and admin.</p>
+      <div class="faq-item">
+        <h3>What is a realistic number of billable hours per week?</h3>
+        <p>For full-time freelancers, 20 to 30 billable hours per week is realistic once you factor in proposals, meetings, bookkeeping, and marketing.</p>
+      </div>
+      <div class="disclaimer">
+        Tax reserve percentages are planning estimates only. Consult a CPA or tax advisor for accurate federal, state, and self-employment tax obligations.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>QuickCalc US — Freelance Rate Calculator</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="hourly-to-salary.html">Hourly to Salary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/calculators.js"></script>
+</body>
+</html>
