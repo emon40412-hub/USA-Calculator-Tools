@@ -55,8 +55,19 @@
    */
   function bindCalculator({ inputIds, defaults, resetBtnId, copyBtnId, onRender }) {
     let latestSummary = "";
+    const presetBtns = Array.from(document.querySelectorAll("[data-preset-target][data-preset-value]"));
+
+    const syncPresetHighlights = () => {
+      presetBtns.forEach((btn) => {
+        const target = document.getElementById(btn.dataset.presetTarget);
+        if (!target) return;
+        const active = parseFloat(target.value) === parseFloat(btn.dataset.presetValue);
+        btn.classList.toggle("active", active);
+      });
+    };
 
     const runRender = () => {
+      syncPresetHighlights();
       latestSummary = onRender() || "";
     };
 
@@ -65,6 +76,15 @@
       if (!el) return;
       const eventName = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
       el.addEventListener(eventName, runRender);
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.presetTarget);
+        if (!target) return;
+        target.value = btn.dataset.presetValue;
+        runRender();
+      });
     });
 
     if (resetBtnId && defaults) {
@@ -96,7 +116,33 @@
     return runRender;
   }
 
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const btn = document.getElementById("theme-toggle");
+    if (btn) {
+      btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+  }
+
   function initChrome() {
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("quickcalc_theme") || "light";
+    } catch (_) {}
+    applyTheme(savedTheme);
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("quickcalc_theme", next);
+        } catch (_) {}
+      });
+    }
+
     const toggle = document.getElementById("nav-toggle");
     const nav = document.getElementById("nav-links");
     if (toggle && nav) {

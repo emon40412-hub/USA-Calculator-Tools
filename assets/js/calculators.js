@@ -266,17 +266,7 @@
         },
       });
     } else if (calcType === "tip-calculator") {
-      const presetBtns = Array.from(document.querySelectorAll("[data-tip-preset]"));
-      const tipInput = document.getElementById("tipPercent");
-      const syncPresetHighlight = () => {
-        if (!tipInput) return;
-        const val = parseFloat(tipInput.value);
-        presetBtns.forEach((btn) => {
-          btn.classList.toggle("active", parseFloat(btn.dataset.tipPreset) === val);
-        });
-      };
-
-      const render = bindCalculator({
+      bindCalculator({
         inputIds: ["billAmount", "tipPercent", "peopleCount", "taxAmount", "tipBeforeTax"],
         defaults: {
           billAmount: 85,
@@ -303,7 +293,6 @@
             tipBeforeTax,
           });
 
-          syncPresetHighlight();
           setText("out-per-person", formatUSD(res.totalPerPerson));
           setText("out-tip-person", formatUSD(res.tipPerPerson));
           setText("out-tip-total", formatUSD(res.tipTotal));
@@ -312,15 +301,6 @@
 
           return `Tip Split: Bill ${formatUSD(billAmount)} + ${formatNumber(tipPercent, 1)}% tip (${formatUSD(res.tipTotal)}) = ${formatUSD(res.grandTotal)} total (${formatUSD(res.totalPerPerson)} per person for ${res.people}).`;
         },
-      });
-
-      presetBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (tipInput) {
-            tipInput.value = btn.dataset.tipPreset;
-            render();
-          }
-        });
       });
     } else if (calcType === "compound-interest") {
       bindCalculator({
