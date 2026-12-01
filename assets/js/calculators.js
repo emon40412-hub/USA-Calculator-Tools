@@ -573,6 +573,166 @@
   }
 
   /**
+   * 2026 U.S. State Individual Income Tax reference rates:
+   * exact 2026 flat rates, 0% for no-wage-tax states, and approximate effective rates for graduated states.
+   */
+  const US_STATES_2026 = [
+    { code: "AVG", name: "U.S. Average (~4.5% eff.)", type: "est", ratePct: 4.5, note: "National planning estimate" },
+    { code: "AL", name: "Alabama", type: "graduated", ratePct: 4.2, note: "Graduated 2%–5% brackets" },
+    { code: "AK", name: "Alaska", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "AZ", name: "Arizona", type: "flat", ratePct: 2.5, note: "2026 flat 2.5% rate" },
+    { code: "AR", name: "Arkansas", type: "graduated", ratePct: 3.7, note: "Graduated up to 3.9%" },
+    { code: "CA", name: "California", type: "graduated", ratePct: 7.2, note: "Graduated 1%–13.3% (high earner surtax)" },
+    { code: "CO", name: "Colorado", type: "flat", ratePct: 4.4, note: "2026 flat 4.4% rate" },
+    { code: "CT", name: "Connecticut", type: "graduated", ratePct: 5.1, note: "Graduated 2%–6.99%" },
+    { code: "DE", name: "Delaware", type: "graduated", ratePct: 5.2, note: "Graduated 2.2%–6.6%" },
+    { code: "DC", name: "District of Columbia", type: "graduated", ratePct: 6.8, note: "Graduated 4%–10.75%" },
+    { code: "FL", name: "Florida", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "GA", name: "Georgia", type: "flat", ratePct: 4.99, note: "2026 flat 4.99% rate" },
+    { code: "HI", name: "Hawaii", type: "graduated", ratePct: 7.4, note: "Graduated 1.4%–11%" },
+    { code: "ID", name: "Idaho", type: "flat", ratePct: 5.3, note: "2026 flat 5.3% rate" },
+    { code: "IL", name: "Illinois", type: "flat", ratePct: 4.95, note: "2026 flat 4.95% rate" },
+    { code: "IN", name: "Indiana", type: "flat", ratePct: 2.95, note: "2026 flat 2.95% rate" },
+    { code: "IA", name: "Iowa", type: "flat", ratePct: 3.8, note: "2026 flat 3.8% rate" },
+    { code: "KS", name: "Kansas", type: "graduated", ratePct: 4.9, note: "Graduated up to 5.58%" },
+    { code: "KY", name: "Kentucky", type: "flat", ratePct: 3.5, note: "2026 flat 3.5% rate" },
+    { code: "LA", name: "Louisiana", type: "flat", ratePct: 3.0, note: "2026 flat 3.0% rate" },
+    { code: "ME", name: "Maine", type: "graduated", ratePct: 5.8, note: "Graduated 5.8%–7.15%" },
+    { code: "MD", name: "Maryland", type: "graduated", ratePct: 4.8, note: "Graduated 2%–5.75% (+ local tax)" },
+    { code: "MA", name: "Massachusetts", type: "flat", ratePct: 5.0, note: "2026 flat 5.0% (+4% over $1M)" },
+    { code: "MI", name: "Michigan", type: "flat", ratePct: 4.25, note: "2026 flat 4.25% rate" },
+    { code: "MN", name: "Minnesota", type: "graduated", ratePct: 6.4, note: "Graduated 5.35%–9.85%" },
+    { code: "MS", name: "Mississippi", type: "flat", ratePct: 4.0, note: "2026 flat 4.0% above exemption" },
+    { code: "MO", name: "Missouri", type: "graduated", ratePct: 4.2, note: "Graduated up to 4.7%" },
+    { code: "MT", name: "Montana", type: "graduated", ratePct: 5.0, note: "Graduated 4.7%–5.9%" },
+    { code: "NE", name: "Nebraska", type: "graduated", ratePct: 4.5, note: "Graduated up to ~4.55%" },
+    { code: "NV", name: "Nevada", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "NH", name: "New Hampshire", type: "none", ratePct: 0, note: "0% state wage & I&D income tax" },
+    { code: "NJ", name: "New Jersey", type: "graduated", ratePct: 5.6, note: "Graduated 1.4%–10.75%" },
+    { code: "NM", name: "New Mexico", type: "graduated", ratePct: 4.5, note: "Graduated 1.7%–5.9%" },
+    { code: "NY", name: "New York", type: "graduated", ratePct: 6.0, note: "Graduated 4%–10.9% (excl. NYC)" },
+    { code: "NC", name: "North Carolina", type: "flat", ratePct: 3.99, note: "2026 flat 3.99% rate" },
+    { code: "ND", name: "North Dakota", type: "graduated", ratePct: 1.8, note: "Low graduated 0%–2.5%" },
+    { code: "OH", name: "Ohio", type: "flat", ratePct: 2.75, note: "2026 flat 2.75% rate" },
+    { code: "OK", name: "Oklahoma", type: "graduated", ratePct: 4.2, note: "Graduated up to 4.75%" },
+    { code: "OR", name: "Oregon", type: "graduated", ratePct: 7.9, note: "Graduated 4.75%–9.9%" },
+    { code: "PA", name: "Pennsylvania", type: "flat", ratePct: 3.07, note: "2026 flat 3.07% rate" },
+    { code: "RI", name: "Rhode Island", type: "graduated", ratePct: 4.4, note: "Graduated 3.75%–5.99%" },
+    { code: "SC", name: "South Carolina", type: "graduated", ratePct: 5.2, note: "Graduated 0%–6.2%" },
+    { code: "SD", name: "South Dakota", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "TN", name: "Tennessee", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "TX", name: "Texas", type: "none", ratePct: 0, note: "0% state wage income tax" },
+    { code: "UT", name: "Utah", type: "flat", ratePct: 4.45, note: "2026 flat 4.45% rate" },
+    { code: "VT", name: "Vermont", type: "graduated", ratePct: 5.6, note: "Graduated 3.35%–8.75%" },
+    { code: "VA", name: "Virginia", type: "graduated", ratePct: 5.0, note: "Graduated 2%–5.75%" },
+    { code: "WA", name: "Washington", type: "none", ratePct: 0, note: "0% state wage tax (high cap-gains only)" },
+    { code: "WV", name: "West Virginia", type: "graduated", ratePct: 4.4, note: "Graduated up to ~4.82%" },
+    { code: "WI", name: "Wisconsin", type: "graduated", ratePct: 5.1, note: "Graduated 3.5%–7.65%" },
+    { code: "WY", name: "Wyoming", type: "none", ratePct: 0, note: "0% state wage income tax" },
+  ];
+
+  function calculateCDAndHYSA({
+    deposit = 10000,
+    monthlyAddition = 250,
+    apyPct = 4.5,
+    termMonths = 12,
+    taxBracketPct = 22,
+  }) {
+    const start = nonNegative(deposit);
+    const monthly = nonNegative(monthlyAddition);
+    const apy = nonNegative(apyPct) / 100;
+    const months = Math.max(1, Math.min(360, Math.floor(nonNegative(termMonths) || 12)));
+    const taxRate = Math.min(60, nonNegative(taxBracketPct)) / 100;
+    const monthlyRate = apy > 0 ? Math.pow(1 + apy, 1 / 12) - 1 : 0;
+
+    let balance = start;
+    let totalDeposited = start;
+    const schedule = [];
+
+    for (let m = 1; m <= months; m += 1) {
+      balance = balance * (1 + monthlyRate) + monthly;
+      totalDeposited += monthly;
+      if (months <= 24 || m % 3 === 0 || m === months) {
+        schedule.push({
+          month: m,
+          totalDeposited,
+          totalInterest: Math.max(0, balance - totalDeposited),
+          endingBalance: balance,
+        });
+      }
+    }
+
+    const grossInterest = Math.max(0, balance - totalDeposited);
+    const estimatedTaxes = grossInterest * taxRate;
+    const netInterest = Math.max(0, grossInterest - estimatedTaxes);
+    const afterTaxBalance = totalDeposited + netInterest;
+
+    const termComparisons = [6, 12, 24, 36, 60].map((tm) => {
+      let b = start;
+      let dep = start;
+      for (let i = 0; i < tm; i += 1) {
+        b = b * (1 + monthlyRate) + monthly;
+        dep += monthly;
+      }
+      const intEarned = Math.max(0, b - dep);
+      return {
+        months: tm,
+        totalDeposited: dep,
+        grossInterest: intEarned,
+        endingBalance: b,
+        afterTaxInterest: intEarned * (1 - taxRate),
+      };
+    });
+
+    return {
+      endingBalance: balance,
+      totalDeposited,
+      grossInterest,
+      estimatedTaxes,
+      netInterest,
+      afterTaxBalance,
+      avgMonthlyInterest: grossInterest / months,
+      schedule,
+      termComparisons,
+    };
+  }
+
+  function calculateBudget503020({
+    monthlyNetIncome = 4600,
+    emergencyMonths = 6,
+    currentEmergencySavings = 5000,
+    monthlyExtraSave = 200,
+  }) {
+    const net = nonNegative(monthlyNetIncome);
+    const monthsTarget = Math.max(1, Math.min(24, nonNegative(emergencyMonths) || 6));
+    const currentFund = nonNegative(currentEmergencySavings);
+    const extra = nonNegative(monthlyExtraSave);
+
+    const needsBudget = net * 0.5;
+    const wantsBudget = net * 0.3;
+    const savingsBudget = net * 0.2;
+
+    // Essential emergency fund covers N months of Needs (50% essential living expenses)
+    const emergencyTarget = needsBudget * monthsTarget;
+    const remainingToGoal = Math.max(0, emergencyTarget - currentFund);
+    const monthlyContribution = savingsBudget + extra;
+    const monthsToGoal = monthlyContribution > 0 ? Math.ceil(remainingToGoal / monthlyContribution) : Infinity;
+
+    return {
+      monthlyNetIncome: net,
+      needsBudget,
+      wantsBudget,
+      savingsBudget,
+      emergencyTarget,
+      currentFund,
+      remainingToGoal,
+      monthlyContribution,
+      monthsToGoal,
+      fundedPct: emergencyTarget > 0 ? Math.min(100, (currentFund / emergencyTarget) * 100) : 100,
+    };
+  }
+
+  /**
    * Safe recursive-descent math expression evaluator (no eval / Function).
    * Supports +, -, *, /, %, ^, parentheses, pi, e, and sqrt/sin/cos/tan/log/ln.
    */
@@ -943,12 +1103,41 @@
         },
       });
     } else if (calcType === "take-home-pay") {
+      const stateSel = document.getElementById("stateSelect");
+      if (stateSel && stateSel.options && typeof stateSel.innerHTML === "string") {
+        stateSel.innerHTML =
+          '<option value="custom">Custom Rate (%)</option>' +
+          US_STATES_2026.map(
+            (s) => `<option value="${s.code}">${s.name} (${s.ratePct}%)</option>`
+          ).join("");
+        stateSel.value = "AVG";
+      }
+
+      const updateStateHint = (code) => {
+        const hintEl = document.getElementById("state-tax-hint");
+        if (!hintEl) return;
+        const found = US_STATES_2026.find((s) => s.code === code);
+        hintEl.textContent = found ? `${found.name}: ${found.note}` : "Custom effective state rate";
+      };
+
+      if (stateSel) {
+        stateSel.addEventListener("change", () => {
+          const found = US_STATES_2026.find((s) => s.code === stateSel.value);
+          const taxInput = document.getElementById("stateTaxPct");
+          if (found && taxInput) {
+            taxInput.value = String(found.ratePct);
+          }
+          updateStateHint(stateSel.value);
+        });
+      }
+
       let latestRes = null;
       bindCalculator({
-        inputIds: ["annualGross", "filingStatus", "stateTaxPct", "preTax401kPct", "healthInsuranceAnnual"],
+        inputIds: ["annualGross", "filingStatus", "stateSelect", "stateTaxPct", "preTax401kPct", "healthInsuranceAnnual"],
         defaults: {
           annualGross: 75000,
           filingStatus: "single",
+          stateSelect: "AVG",
           stateTaxPct: 4.5,
           preTax401kPct: 5,
           healthInsuranceAnnual: 1800,
@@ -972,6 +1161,14 @@
           const preTax401kPct = readNumber("preTax401kPct", 5);
           const healthInsuranceAnnual = readNumber("healthInsuranceAnnual", 1800);
 
+          if (stateSel) {
+            const matched = US_STATES_2026.find((s) => s.code === stateSel.value);
+            if (matched && Math.abs(matched.ratePct - stateTaxPct) > 0.05) {
+              stateSel.value = "custom";
+            }
+            updateStateHint(stateSel.value);
+          }
+
           const res = calculateTakeHomePay({
             annualGross,
             filingStatus,
@@ -989,6 +1186,11 @@
           setText("out-state-tax", formatUSD(res.stateTax));
           setText("out-401k", formatUSD(res.preTax401k));
           setText("out-eff-tax", `${formatNumber(res.effectiveTaxRatePct, 1)}% (${res.marginalRatePct}% marg.)`);
+
+          const budgetLink = document.getElementById("budget-handoff-link");
+          if (budgetLink) {
+            budgetLink.href = `budget-50-30-20.html?monthlyNetIncome=${Math.round(res.monthlyNet)}`;
+          }
 
           renderDonutChart(
             "donut-chart",
@@ -1737,6 +1939,155 @@
           return `Auto Loan (${termMonths} mo @ ${aprPct}% APR): ${formatUSD(res.monthlyPayment)}/mo on ${formatUSD(res.loanPrincipal)} financed (Total Interest: ${formatUSD(res.totalInterest)}).`;
         },
       });
+    } else if (calcType === "cd-savings") {
+      let latestRes = null;
+      bindCalculator({
+        inputIds: ["cdDeposit", "cdMonthly", "cdApy", "cdTermMonths", "cdTaxBracket"],
+        defaults: {
+          cdDeposit: 10000,
+          cdMonthly: 250,
+          cdApy: 4.5,
+          cdTermMonths: 12,
+          cdTaxBracket: 22,
+        },
+        resetBtnId: "reset-btn",
+        copyBtnId: "copy-btn",
+        csvFilename: "quickcalc-cd-hysa-schedule.csv",
+        getCsvData: () =>
+          latestRes
+            ? {
+                headers: ["Month", "Total Deposited ($)", "Interest Earned ($)", "Ending Balance ($)"],
+                rows: latestRes.schedule.map((r) => [
+                  r.month,
+                  r.totalDeposited.toFixed(2),
+                  r.totalInterest.toFixed(2),
+                  r.endingBalance.toFixed(2),
+                ]),
+              }
+            : null,
+        getSnapshot: () =>
+          latestRes
+            ? {
+                primary: formatUSD(latestRes.endingBalance),
+                detail: `Interest: ${formatUSD(latestRes.grossInterest)} (${formatUSD(latestRes.netInterest)} net)`,
+                numericValue: latestRes.endingBalance,
+                unit: "",
+              }
+            : null,
+        onRender: () => {
+          const deposit = readNumber("cdDeposit", 10000);
+          const monthlyAddition = readNumber("cdMonthly", 250);
+          const apyPct = readNumber("cdApy", 4.5);
+          const termMonths = readNumber("cdTermMonths", 12);
+          const taxBracketPct = readNumber("cdTaxBracket", 22);
+
+          const res = calculateCDAndHYSA({
+            deposit,
+            monthlyAddition,
+            apyPct,
+            termMonths,
+            taxBracketPct,
+          });
+          latestRes = res;
+
+          setText("out-cd-balance", formatUSD(res.endingBalance));
+          setText("out-cd-deposited", formatUSD(res.totalDeposited));
+          setText("out-cd-interest", formatUSD(res.grossInterest));
+          setText("out-cd-tax", formatUSD(res.estimatedTaxes));
+          setText("out-cd-net-interest", formatUSD(res.netInterest));
+          setText("out-cd-monthly-avg", `${formatUSD(res.avgMonthlyInterest)}/mo`);
+
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Total Deposited", value: res.totalDeposited, color: "var(--accent)" },
+              { label: "After-Tax Interest", value: res.netInterest, color: "var(--primary)" },
+              { label: "Est. Tax on Interest", value: res.estimatedTaxes, color: "var(--accent-2)" },
+            ],
+            "Maturity Value",
+            formatCompactUSD(res.endingBalance)
+          );
+
+          const tbody = document.getElementById("cd-comparison-body");
+          if (tbody) {
+            tbody.innerHTML = res.termComparisons
+              .map(
+                (row) => `<tr>
+                  <td>${row.months} Months</td>
+                  <td>${formatUSD(row.totalDeposited)}</td>
+                  <td>${formatUSD(row.grossInterest)}</td>
+                  <td><strong>${formatUSD(row.endingBalance)}</strong></td>
+                </tr>`
+              )
+              .join("");
+          }
+
+          return `CD / HYSA Projection (${termMonths} mo @ ${apyPct}% APY): Balance ${formatUSD(res.endingBalance)} | Gross Interest ${formatUSD(res.grossInterest)} | After-Tax Interest ${formatUSD(res.netInterest)}.`;
+        },
+      });
+    } else if (calcType === "budget-50-30-20") {
+      let latestRes = null;
+      bindCalculator({
+        inputIds: ["monthlyNetIncome", "emergencyMonths", "currentEmergencySavings", "monthlyExtraSave"],
+        defaults: {
+          monthlyNetIncome: 4600,
+          emergencyMonths: 6,
+          currentEmergencySavings: 5000,
+          monthlyExtraSave: 200,
+        },
+        resetBtnId: "reset-btn",
+        copyBtnId: "copy-btn",
+        getSnapshot: () =>
+          latestRes
+            ? {
+                primary: `${formatUSD(latestRes.needsBudget)}/mo Needs`,
+                detail: `Savings: ${formatUSD(latestRes.savingsBudget)}/mo | Emergency Goal: ${formatUSD(latestRes.emergencyTarget)}`,
+                numericValue: latestRes.savingsBudget,
+                unit: "/mo",
+              }
+            : null,
+        onRender: () => {
+          const monthlyNetIncome = readNumber("monthlyNetIncome", 4600);
+          const emergencyMonths = readNumber("emergencyMonths", 6);
+          const currentEmergencySavings = readNumber("currentEmergencySavings", 5000);
+          const monthlyExtraSave = readNumber("monthlyExtraSave", 200);
+
+          const res = calculateBudget503020({
+            monthlyNetIncome,
+            emergencyMonths,
+            currentEmergencySavings,
+            monthlyExtraSave,
+          });
+          latestRes = res;
+
+          setText("out-budget-needs", `${formatUSD(res.needsBudget)}/mo`);
+          setText("out-budget-wants", `${formatUSD(res.wantsBudget)}/mo`);
+          setText("out-budget-savings", `${formatUSD(res.savingsBudget)}/mo`);
+          setText("out-emergency-target", formatUSD(res.emergencyTarget));
+          setText("out-emergency-gap", formatUSD(res.remainingToGoal));
+          setText(
+            "out-emergency-months",
+            res.remainingToGoal === 0
+              ? "Fully Funded!"
+              : Number.isFinite(res.monthsToGoal)
+              ? `${res.monthsToGoal} months`
+              : "—"
+          );
+
+          renderDonutChart(
+            "donut-chart",
+            [
+              { label: "Needs (50%)", value: res.needsBudget, color: "var(--accent)" },
+              { label: "Wants (30%)", value: res.wantsBudget, color: "var(--accent-2)" },
+              { label: "Savings & Debt (20%)", value: res.savingsBudget, color: "var(--primary)" },
+            ],
+            "Net Income",
+            formatCompactUSD(res.monthlyNetIncome)
+          );
+
+          return `50/30/20 Budget (${formatUSD(monthlyNetIncome)}/mo net): Needs ${formatUSD(res.needsBudget)} | Wants ${formatUSD(res.wantsBudget)} | Savings ${formatUSD(res.savingsBudget)} | ${emergencyMonths}-Mo Emergency Goal: ${formatUSD(res.emergencyTarget)}.`;
+        },
+      });
     }
   }
 
@@ -1753,11 +2104,14 @@
   }
 
   return {
+    US_STATES_2026,
     calculateHourlyToSalary,
     calculateTakeHomePay,
     calculateMortgage,
     calculate401k,
     calculateDebtPayoff,
+    calculateCDAndHYSA,
+    calculateBudget503020,
     calculateFreelanceRate,
     calculateTipSplit,
     calculateCompoundInterest,

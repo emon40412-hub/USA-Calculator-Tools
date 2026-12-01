@@ -1,0 +1,20 @@
+# QuickCalc US — Free U.S. Financial, 2026 Tax & Smart Calculators
+> Official URL: https://emon40412-hub.github.io/USA-Calculator-Tools/
+> Privacy: 100% client-side JavaScript calculations. No user financial inputs are uploaded or stored on any server.
+
+## Tools Directory
+- [QuickCalc US App Hub](https://emon40412-hub.github.io/USA-Calculator-Tools/): Unified single-page workspace + search directory for all 14 calculators.
+- [2026 U.S. Take-Home Paycheck & 50-State Tax Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/take-home-pay.html): Uses IRS Rev. Proc. 2025-32 2026 Federal tax brackets, standard deductions ($16,100 Single / $32,200 Married Joint / $24,150 HoH), $184,500 OASDI wage cap, $24,500 401(k) deferral cap, and all 50 U.S. states + DC.
+- [Hourly to Salary Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/hourly-to-salary.html): Converts U.S. hourly wages to annual, monthly, bi-weekly (26), semi-monthly (24), weekly, and daily pay with overtime multipliers.
+- [50/30/20 Budget & Emergency Fund Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/budget-50-30-20.html): Splits net monthly pay into 50% Needs / 30% Wants / 20% Savings and projects emergency runway timelines.
+- [U.S. Mortgage Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/mortgage-calculator.html): Calculates PITI + PMI + HOA, 15/20/30-year comparisons, and CSV amortization schedules.
+- [401(k) Retirement Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/401k-retirement.html): Projects retirement balances with employer match, 2026 IRS $24,500 / $32,500 catch-up caps, and 4% safe withdrawal estimates.
+- [CD & High-Yield Savings (HYSA) Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/cd-savings.html): Computes APY maturity value, 6–60 month term comparisons, and after-tax interest.
+- [Compound Interest Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/compound-interest.html): Long-term investment compounding with Rule of 72 and yearly CSV schedules.
+- [Auto Loan Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/auto-loan.html): Calculates U.S. car loan payments with trade-in, sales tax, and 36–72 month comparisons.
+- [Rent Affordability Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/rent-affordability.html): Evaluates rent budgets using the 30% rule, 40x NYC/city landlord cap, and 36% DTI cap.
+- [Credit Card, Student Loan & Debt Payoff Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/debt-payoff.html): Computes debt-free timelines and interest/months saved via extra principal payments.
+- [Freelance Hourly Rate Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/freelance-rate.html): Calculates profitable hourly and day rates accounting for overhead, tax reserve, and billable hours.
+- [Online Scientific Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/scientific-calculator.html): Keyboard-enabled scientific keypad with trig, logs, powers, and persistent history tape.
+- [U.S. Tip & Bill Split Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/tip-calculator.html): Splits dining bills with 15%–25% presets and pre-tax tipping.
+- [Percentage & Retail Discount Calculator](https://emon40412-hub.github.io/USA-Calculator-Tools/percentage-calculator.html): Solves percentages, percent change, store discounts, and U.S. sales tax.

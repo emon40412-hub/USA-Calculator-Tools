@@ -1,13 +1,15 @@
-const CACHE_NAME = "quickcalc-us-v2";
+const CACHE_NAME = "quickcalc-us-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./take-home-pay.html",
   "./hourly-to-salary.html",
+  "./budget-50-30-20.html",
   "./mortgage-calculator.html",
   "./rent-affordability.html",
   "./auto-loan.html",
   "./compound-interest.html",
+  "./cd-savings.html",
   "./401k-retirement.html",
   "./debt-payoff.html",
   "./freelance-rate.html",

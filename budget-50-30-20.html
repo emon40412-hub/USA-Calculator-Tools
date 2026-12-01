@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50/30/20 Budget &amp; Emergency Fund Calculator — QuickCalc US</title>
+  <meta name="description" content="Split your monthly take-home paycheck using the 50/30/20 rule (Needs, Wants, Savings) and calculate your 3 to 12-month Emergency Fund target and payoff timeline.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="50/30/20 Budget &amp; Emergency Fund Calculator — QuickCalc US">
+  <meta property="og:description" content="Allocate your monthly after-tax paycheck into 50% Needs, 30% Wants, and 20% Savings—and plan your emergency runway.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/budget-50-30-20.html">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US 50/30/20 Budget and Emergency Fund Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="50/30/20 Budget &amp; Emergency Fund Calculator — QuickCalc US">
+  <meta name="twitter:description" content="Plan your monthly 50/30/20 paycheck budget and calculate how fast you can build a 6-month emergency fund.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/budget-50-30-20.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "50/30/20 Budget and Emergency Fund Calculator",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/budget-50-30-20.html",
+    "description": "Free U.S. monthly paycheck budget calculator applying the 50/30/20 rule and calculating 3 to 12-month emergency fund savings goals.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "50/30/20 Budget Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/budget-50-30-20.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the 50/30/20 budget rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 50/30/20 rule divides your monthly after-tax (take-home) income into 50% for essential Needs (housing, groceries, utilities, minimum debt), 30% for Wants (dining, travel, hobbies), and 20% for Savings, investing, and extra debt payoff."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many months of expenses should an emergency fund cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most personal finance guidelines recommend keeping 3 to 6 months of essential living expenses in an FDIC-insured High-Yield Savings Account (HYSA), or 6 to 12 months for single-income or freelance households."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="budget-50-30-20">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; 50/30/20 Budget &amp; Emergency Fund Calculator</div>
+    <h1 class="page-title">50/30/20 Budget &amp; Emergency Fund Calculator</h1>
+    <p class="page-lead">Turn your monthly take-home paycheck into a clear Needs, Wants, and Savings plan—and see how quickly you can fully fund a 3 to 12-month emergency safety net.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="Monthly budget inputs">
+        <h2>Take-Home Pay &amp; Runway Goal</h2>
+        <div class="field-group">
+          <label for="monthlyNetIncome">Monthly Take-Home Pay ($ USD)</label>
+          <input id="monthlyNetIncome" type="number" min="0" step="100" value="4600">
+          <input type="range" data-sync="monthlyNetIncome" min="1500" max="20000" step="100" value="4600" aria-label="Monthly net income slider">
+          <div class="preset-row">
+            <button class="preset-btn" type="button" data-preset-target="monthlyNetIncome" data-preset-value="3500">$3,500</button>
+            <button class="preset-btn active" type="button" data-preset-target="monthlyNetIncome" data-preset-value="4600">$4,600</button>
+            <button class="preset-btn" type="button" data-preset-target="monthlyNetIncome" data-preset-value="6500">$6,500</button>
+            <button class="preset-btn" type="button" data-preset-target="monthlyNetIncome" data-preset-value="9000">$9,000</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="emergencyMonths">Emergency Runway (Months)</label>
+            <select id="emergencyMonths">
+              <option value="3">3 Months (Starter)</option>
+              <option value="6" selected>6 Months (Standard)</option>
+              <option value="9">9 Months</option>
+              <option value="12">12 Months (Self-Employed)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="currentEmergencySavings">Current Emergency Cash ($)</label>
+            <input id="currentEmergencySavings" type="number" min="0" step="250" value="5000">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="monthlyExtraSave">Extra Monthly Savings Boost ($)</label>
+          <input id="monthlyExtraSave" type="number" min="0" step="50" value="200">
+          <div class="hint">Added on top of your 20% Savings allocation until target is met.</div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="50 30 20 breakdown">
+        <h2>Monthly 50/30/20 Breakdown</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Essential Emergency Fund Goal</div>
+          <div id="out-emergency-target" class="highlight-value">$13,800.00</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="label">50% Needs (Essentials)</div><div id="out-budget-needs" class="value">$2,300.00/mo</div></div>
+          <div class="stat-box"><div class="label">30% Wants (Lifestyle)</div><div id="out-budget-wants" class="value">$1,380.00/mo</div></div>
+          <div class="stat-box"><div class="label">20% Savings &amp; Debt</div><div id="out-budget-savings" class="value">$920.00/mo</div></div>
+          <div class="stat-box"><div class="label">Remaining to Fund</div><div id="out-emergency-gap" class="value">$8,800.00</div></div>
+          <div class="stat-box"><div class="label">Months to Goal</div><div id="out-emergency-months" class="value">8 months</div></div>
+        </div>
+
+        <div id="donut-chart" class="chart-box"></div>
+      </section>
+    </div>
+
+    <aside id="native-ad-slot" class="native-ad-slot" aria-label="Sponsored advertisement">
+      <span class="sponsored-badge">Sponsored</span>
+      <div id="container-c54840f0060457f7a9a66b392ac69ee6"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6"></script>
+    </aside>
+
+    <section class="content-section">
+      <h2>How to Use the 50/30/20 Rule in High-Cost U.S. Cities</h2>
+      <p>The 50/30/20 benchmark is a starting guideline based on after-tax income. If housing costs in cities like New York, Boston, or San Francisco push Needs to 55%–60%, consider trimming Wants toward 20%–25% so your 20% Savings &amp; Debt allocation stays intact.</p>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Pay Calculator</a>
+        <a class="btn btn-secondary" href="cd-savings.html">Park Emergency Cash in HYSA / CD</a>
+        <a class="btn btn-secondary" href="rent-affordability.html">Rent Affordability Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="budget-50-30-20.html">50/30/20 Budget</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="cd-savings.html">CD &amp; HYSA Yield</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — 50/30/20 Budget Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
+</body>
+</html>

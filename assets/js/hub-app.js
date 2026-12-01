@@ -39,6 +39,18 @@
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 10l7-7 7 7"/><path d="M4 20h16"/></svg>',
     },
     {
+      id: "cd-savings",
+      label: "CD & HYSA",
+      page: "cd-savings.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>',
+    },
+    {
+      id: "budget-50-30-20",
+      label: "50/30/20 Budget",
+      page: "budget-50-30-20.html",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/></svg>',
+    },
+    {
       id: "auto-loan",
       label: "Auto Loan",
       page: "auto-loan.html",
@@ -170,13 +182,21 @@
                   </select>
                 </div>
                 <div class="field-group">
-                  <label for="stateTaxPct">State Income Tax (%)</label>
-                  <input id="stateTaxPct" type="number" min="0" max="15" step="0.1" value="4.5">
-                  <div class="preset-row">
-                    <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
-                    <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
-                    <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="7.5">7.5% High</button>
-                  </div>
+                  <label for="stateSelect">U.S. State (50 + DC)</label>
+                  <select id="stateSelect">
+                    <option value="AVG" selected>U.S. Average (4.5%)</option>
+                  </select>
+                  <div id="state-tax-hint" class="state-hint">U.S. Average: National planning estimate</div>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="stateTaxPct">Effective State Income Tax (%)</label>
+                <input id="stateTaxPct" type="number" min="0" max="15" step="0.05" value="4.5">
+                <div class="preset-row">
+                  <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
+                  <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
+                  <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="6">6% NY/NJ</button>
+                  <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="7.2">7.2% CA</button>
                 </div>
               </div>
               <div class="field-row">
@@ -192,7 +212,8 @@
               <div class="action-row">
                 <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
                 <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
-                ${fullGuideLink("take-home-pay.html", "2026 Tax Brackets Guide")}
+                <a id="budget-handoff-link" class="btn btn-secondary" href="budget-50-30-20.html?monthlyNetIncome=4632">50/30/20 Budget &rarr;</a>
+                ${fullGuideLink("take-home-pay.html", "2026 State Tax Guide")}
               </div>
             </section>
             <section class="panel" aria-live="polite">
@@ -365,6 +386,135 @@
             </section>
           </div>`;
 
+      case "cd-savings":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>CD &amp; High-Yield Savings Plan</h2>
+              <div class="field-group">
+                <label for="cdDeposit">Initial Deposit ($ USD)</label>
+                <input id="cdDeposit" type="number" min="0" step="500" value="10000">
+                <input type="range" data-sync="cdDeposit" min="500" max="250000" step="500" value="10000" aria-label="CD deposit slider">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="cdMonthly">Monthly Addition ($)</label>
+                  <input id="cdMonthly" type="number" min="0" step="50" value="250">
+                </div>
+                <div class="field-group">
+                  <label for="cdApy">Annual Yield (APY %)</label>
+                  <input id="cdApy" type="number" min="0" max="20" step="0.1" value="4.5">
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-preset-target="cdApy" data-preset-value="4.0">4.0%</button>
+                    <button class="preset-btn active" type="button" data-preset-target="cdApy" data-preset-value="4.5">4.5%</button>
+                    <button class="preset-btn" type="button" data-preset-target="cdApy" data-preset-value="5.25">5.25%</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="cdTermMonths">Term Length (Months)</label>
+                  <select id="cdTermMonths">
+                    <option value="6">6 Months</option>
+                    <option value="12" selected>12 Months (1 Yr)</option>
+                    <option value="24">24 Months (2 Yrs)</option>
+                    <option value="36">36 Months (3 Yrs)</option>
+                    <option value="60">60 Months (5 Yrs)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="cdTaxBracket">Est. Marginal Tax (%)</label>
+                  <input id="cdTaxBracket" type="number" min="0" max="50" step="1" value="22">
+                </div>
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("cd-savings.html", "CD Ladder & HYSA Guide")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Maturity &amp; Interest Yield</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">Estimated Maturity Balance</div>
+                <div id="out-cd-balance" class="highlight-value">$13,522.90</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">Total Principal</div><div id="out-cd-deposited" class="value">$13,000.00</div></div>
+                <div class="stat-box"><div class="label">Gross Interest Earned</div><div id="out-cd-interest" class="value">$522.90</div></div>
+                <div class="stat-box"><div class="label">Est. Tax on Interest</div><div id="out-cd-tax" class="value">$115.04</div></div>
+                <div class="stat-box"><div class="label">After-Tax Net Gain</div><div id="out-cd-net-interest" class="value">$407.86</div></div>
+                <div class="stat-box"><div class="label">Avg Monthly Interest</div><div id="out-cd-monthly-avg" class="value">$43.58/mo</div></div>
+              </div>
+              <div id="donut-chart" class="chart-box"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Term</th>
+                      <th>Deposited</th>
+                      <th>Gross Interest</th>
+                      <th>Maturity Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cd-comparison-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>`;
+
+      case "budget-50-30-20":
+        return `
+          <div class="calc-layout">
+            <section class="panel">
+              <h2>Monthly Income &amp; Emergency Goal</h2>
+              <div class="field-group">
+                <label for="monthlyNetIncome">Monthly Take-Home Pay ($ USD)</label>
+                <input id="monthlyNetIncome" type="number" min="0" step="100" value="4600">
+                <input type="range" data-sync="monthlyNetIncome" min="1500" max="20000" step="100" value="4600" aria-label="Monthly net income slider">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="emergencyMonths">Emergency Runway (Months)</label>
+                  <select id="emergencyMonths">
+                    <option value="3">3 Months (Starter)</option>
+                    <option value="6" selected>6 Months (Standard)</option>
+                    <option value="9">9 Months</option>
+                    <option value="12">12 Months (Extra Safe)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="currentEmergencySavings">Saved So Far ($)</label>
+                  <input id="currentEmergencySavings" type="number" min="0" step="250" value="5000">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="monthlyExtraSave">Extra Monthly Savings Boost ($)</label>
+                <input id="monthlyExtraSave" type="number" min="0" step="50" value="200">
+              </div>
+              <div class="action-row">
+                <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+                ${fullGuideLink("budget-50-30-20.html", "50/30/20 & Emergency Guide")}
+              </div>
+            </section>
+            <section class="panel" aria-live="polite">
+              <h2>Monthly 50/30/20 Allocation</h2>
+              <div class="highlight-result">
+                <div class="highlight-label">6-Month Emergency Fund Target</div>
+                <div id="out-emergency-target" class="highlight-value">$13,800.00</div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><div class="label">50% Needs (Essentials)</div><div id="out-budget-needs" class="value">$2,300.00/mo</div></div>
+                <div class="stat-box"><div class="label">30% Wants (Lifestyle)</div><div id="out-budget-wants" class="value">$1,380.00/mo</div></div>
+                <div class="stat-box"><div class="label">20% Savings &amp; Debt</div><div id="out-budget-savings" class="value">$920.00/mo</div></div>
+                <div class="stat-box"><div class="label">Remaining to Goal</div><div id="out-emergency-gap" class="value">$8,800.00</div></div>
+                <div class="stat-box"><div class="label">Time to Emergency Goal</div><div id="out-emergency-months" class="value">8 months</div></div>
+              </div>
+              <div id="donut-chart" class="chart-box"></div>
+            </section>
+          </div>`;
+
       case "debt-payoff":
         return `
           <div class="calc-layout">
@@ -379,6 +529,11 @@
                 <div class="field-group">
                   <label for="debtApr">Interest Rate (APR %)</label>
                   <input id="debtApr" type="number" min="0" max="50" step="0.25" value="21.99">
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-preset-target="debtApr" data-preset-value="6.5">6.5% Student</button>
+                    <button class="preset-btn" type="button" data-preset-target="debtApr" data-preset-value="10.5">10.5% Loan</button>
+                    <button class="preset-btn active" type="button" data-preset-target="debtApr" data-preset-value="21.99">21.99% CC</button>
+                  </div>
                 </div>
                 <div class="field-group">
                   <label for="monthlyPayment">Monthly Payment ($)</label>

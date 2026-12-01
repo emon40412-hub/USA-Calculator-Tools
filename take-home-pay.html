@@ -141,14 +141,22 @@
             </select>
           </div>
           <div class="field-group">
-            <label for="stateTaxPct">Effective State Tax (%)</label>
-            <input id="stateTaxPct" type="number" min="0" max="15" step="0.1" value="4.5">
-            <div class="preset-row" aria-label="State tax quick presets">
-              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
-              <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
-              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="6">6% NY/NJ</button>
-              <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="9.3">9.3% CA</button>
-            </div>
+            <label for="stateSelect">U.S. State (50 States + DC)</label>
+            <select id="stateSelect">
+              <option value="AVG" selected>U.S. Average (4.5%)</option>
+            </select>
+            <div id="state-tax-hint" class="state-hint">U.S. Average: National planning estimate</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="stateTaxPct">Effective State Tax (%)</label>
+          <input id="stateTaxPct" type="number" min="0" max="15" step="0.05" value="4.5">
+          <div class="preset-row" aria-label="State tax quick presets">
+            <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="0">0% TX/FL</button>
+            <button class="preset-btn active" type="button" data-preset-target="stateTaxPct" data-preset-value="4.5">4.5% Avg</button>
+            <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="6">6% NY/NJ</button>
+            <button class="preset-btn" type="button" data-preset-target="stateTaxPct" data-preset-value="7.2">7.2% CA</button>
           </div>
         </div>
 
@@ -168,6 +176,7 @@
         <div class="action-row">
           <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
           <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+          <a id="budget-handoff-link" class="btn btn-secondary" href="budget-50-30-20.html?monthlyNetIncome=4632">Plan 50/30/20 Budget &rarr;</a>
         </div>
       </section>
 
@@ -224,7 +233,31 @@
 
       <div class="faq-item">
         <h3>Which U.S. states have 0% state income tax on wages?</h3>
-        <p>Nine U.S. states impose no personal wage income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. Select the <code>0% TX/FL</code> preset above if you live in one of these states.</p>
+        <p>Nine U.S. states impose no personal wage income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. Select any of them in the U.S. State dropdown above.</p>
+      </div>
+
+      <h2>2026 U.S. State Income Tax Quick Reference <span class="table-load-badge">Tap row to load</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>2026 Tax Structure</th>
+              <th>Est. / Flat Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-load-json='{"stateSelect":"TX","stateTaxPct":0}' data-load-label="Loaded Texas (0% state tax)"><td><strong>Texas (TX), Florida (FL), Washington (WA)</strong></td><td>No State Wage Tax</td><td><strong>0.00%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"AZ","stateTaxPct":2.5}' data-load-label="Loaded Arizona (2.5% flat)"><td><strong>Arizona (AZ)</strong></td><td>2026 Flat Tax</td><td><strong>2.50%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"OH","stateTaxPct":2.75}' data-load-label="Loaded Ohio (2.75% flat)"><td><strong>Ohio (OH)</strong></td><td>2026 Flat Tax</td><td><strong>2.75%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"PA","stateTaxPct":3.07}' data-load-label="Loaded Pennsylvania (3.07% flat)"><td><strong>Pennsylvania (PA)</strong></td><td>2026 Flat Tax</td><td><strong>3.07%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"NC","stateTaxPct":3.99}' data-load-label="Loaded North Carolina (3.99% flat)"><td><strong>North Carolina (NC)</strong></td><td>2026 Flat Tax</td><td><strong>3.99%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"IL","stateTaxPct":4.95}' data-load-label="Loaded Illinois (4.95% flat)"><td><strong>Illinois (IL)</strong></td><td>2026 Flat Tax</td><td><strong>4.95%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"GA","stateTaxPct":4.99}' data-load-label="Loaded Georgia (4.99% flat)"><td><strong>Georgia (GA)</strong></td><td>2026 Flat Tax</td><td><strong>4.99%</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"NY","stateTaxPct":6}' data-load-label="Loaded New York (~6.0% eff.)"><td><strong>New York (NY)</strong></td><td>Graduated (excl. NYC local)</td><td><strong>~6.00% eff.</strong></td></tr>
+            <tr data-load-json='{"stateSelect":"CA","stateTaxPct":7.2}' data-load-label="Loaded California (~7.2% eff.)"><td><strong>California (CA)</strong></td><td>Graduated 1%–13.3%</td><td><strong>~7.20% eff.</strong></td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="faq-item">
         <h3>What is the 2026 Social Security and Medicare (FICA) rate?</h3>
@@ -259,7 +292,7 @@
             <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
             <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
             <li><a href="freelance-rate.html">Freelance Rate</a></li>
-            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+            <li><a href="budget-50-30-20.html">50/30/20 Budget</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -275,6 +308,8 @@
           <h3>Savings &amp; Everyday</h3>
           <ul>
             <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="cd-savings.html">CD &amp; HYSA Yield</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
             <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
             <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
             <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CD &amp; High-Yield Savings (HYSA) Calculator — QuickCalc US</title>
+  <meta name="description" content="Calculate Certificate of Deposit (CD) and High-Yield Savings Account (HYSA) APY returns, compare 6 to 60-month terms, estimate after-tax interest, and export CSV schedules.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:site_name" content="QuickCalc US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CD &amp; High-Yield Savings (HYSA) Calculator — QuickCalc US">
+  <meta property="og:description" content="Compare 6 to 60-month CD and HYSA APY yields, monthly compounding, and after-tax net interest.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emon40412-hub.github.io/USA-Calculator-Tools/cd-savings.html">
+  <meta property="og:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickCalc US CD and High-Yield Savings Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CD &amp; High-Yield Savings (HYSA) Calculator — QuickCalc US">
+  <meta name="twitter:description" content="Compare 6–60 month CD and HYSA yields with after-tax interest and CSV export.">
+  <meta name="twitter:image" content="https://emon40412-hub.github.io/USA-Calculator-Tools/assets/og-image.png">
+  <link rel="canonical" href="https://emon40412-hub.github.io/USA-Calculator-Tools/cd-savings.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem("quickcalc_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "U.S. CD and High-Yield Savings Calculator",
+    "url": "https://emon40412-hub.github.io/USA-Calculator-Tools/cd-savings.html",
+    "description": "Free U.S. Certificate of Deposit (CD) and HYSA calculator computing APY maturity balance, after-tax interest, 6–60 month comparisons, and CSV schedules.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/" },
+      { "@type": "ListItem", "position": 2, "name": "CD & HYSA Calculator", "item": "https://emon40412-hub.github.io/USA-Calculator-Tools/cd-savings.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is CD and HYSA interest taxed in the United States?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Interest earned from U.S. bank CDs and High-Yield Savings Accounts is reported on Form 1099-INT and taxed as ordinary Federal income at your marginal tax bracket (though generally exempt from FICA payroll tax)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a CD ladder?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A CD ladder splits your cash evenly across multiple maturity terms—such as 6, 12, 24, and 36 months—so a portion matures periodically while locking in competitive APY yields."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-calc="cd-savings">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>QuickCalc</span>
+        <span class="brand-badge">US</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Light Mode</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">App Hub</a>
+        <a href="take-home-pay.html">Take-Home Tax</a>
+        <a href="hourly-to-salary.html">Salary</a>
+        <a href="mortgage-calculator.html">Mortgage</a>
+        <a href="auto-loan.html">Auto Loan</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="401k-retirement.html">401(k)</a>
+        <a href="scientific-calculator.html">Scientific</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; CD &amp; High-Yield Savings Calculator</div>
+    <h1 class="page-title">U.S. CD &amp; High-Yield Savings (HYSA) Calculator</h1>
+    <p class="page-lead">Calculate exact APY maturity balances, compare 6 to 60-month Certificate of Deposit terms side by side, and estimate your net after-tax interest.</p>
+
+    <div class="calc-layout">
+      <section class="panel" aria-label="CD and HYSA inputs">
+        <h2>Deposit &amp; APY Terms</h2>
+        <div class="field-group">
+          <label for="cdDeposit">Initial Deposit ($ USD)</label>
+          <input id="cdDeposit" type="number" min="0" step="500" value="10000">
+          <input type="range" data-sync="cdDeposit" min="500" max="250000" step="500" value="10000" aria-label="Initial deposit slider">
+          <div class="preset-row">
+            <button class="preset-btn" type="button" data-preset-target="cdDeposit" data-preset-value="5000">$5k</button>
+            <button class="preset-btn active" type="button" data-preset-target="cdDeposit" data-preset-value="10000">$10k</button>
+            <button class="preset-btn" type="button" data-preset-target="cdDeposit" data-preset-value="25000">$25k</button>
+            <button class="preset-btn" type="button" data-preset-target="cdDeposit" data-preset-value="50000">$50k</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="cdMonthly">Monthly Addition ($)</label>
+            <input id="cdMonthly" type="number" min="0" step="50" value="250">
+            <div class="hint">Use 0 for a single lump-sum CD.</div>
+          </div>
+          <div class="field-group">
+            <label for="cdApy">Annual Yield (APY %)</label>
+            <input id="cdApy" type="number" min="0" max="20" step="0.1" value="4.5">
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset-target="cdApy" data-preset-value="4.0">4.0%</button>
+              <button class="preset-btn active" type="button" data-preset-target="cdApy" data-preset-value="4.5">4.5%</button>
+              <button class="preset-btn" type="button" data-preset-target="cdApy" data-preset-value="5.25">5.25%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="cdTermMonths">Term Length (Months)</label>
+            <select id="cdTermMonths">
+              <option value="6">6 Months</option>
+              <option value="12" selected>12 Months (1 Year)</option>
+              <option value="24">24 Months (2 Years)</option>
+              <option value="36">36 Months (3 Years)</option>
+              <option value="60">60 Months (5 Years)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cdTaxBracket">Marginal Tax Bracket (%)</label>
+            <input id="cdTaxBracket" type="number" min="0" max="50" step="1" value="22">
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="copy-btn" class="btn btn-primary" type="button">Copy Summary</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset Defaults</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="CD maturity results">
+        <h2>Maturity &amp; Interest Breakdown</h2>
+        <div class="highlight-result">
+          <div class="highlight-label">Estimated Maturity Balance</div>
+          <div id="out-cd-balance" class="highlight-value">$13,522.90</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="label">Total Principal</div><div id="out-cd-deposited" class="value">$13,000.00</div></div>
+          <div class="stat-box"><div class="label">Gross Interest Earned</div><div id="out-cd-interest" class="value">$522.90</div></div>
+          <div class="stat-box"><div class="label">Est. Tax on Interest</div><div id="out-cd-tax" class="value">$115.04</div></div>
+          <div class="stat-box"><div class="label">After-Tax Net Gain</div><div id="out-cd-net-interest" class="value">$407.86</div></div>
+          <div class="stat-box"><div class="label">Avg Monthly Interest</div><div id="out-cd-monthly-avg" class="value">$43.58/mo</div></div>
+        </div>
+
+        <div id="donut-chart" class="chart-box"></div>
+
+        <div class="table-toolbar">
+          <h3>6 to 60-Month Term Comparison</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Total Deposited</th>
+                <th>Gross Interest</th>
+                <th>Maturity Balance</th>
+              </tr>
+            </thead>
+            <tbody id="cd-comparison-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside id="native-ad-slot" class="native-ad-slot" aria-label="Sponsored advertisement">
+      <span class="sponsored-badge">Sponsored</span>
+      <div id="container-c54840f0060457f7a9a66b392ac69ee6"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/c54840f0060457f7a9a66b392ac69ee6"></script>
+    </aside>
+
+    <section class="content-section">
+      <h2>CDs vs. High-Yield Savings Accounts (HYSA)</h2>
+      <p><strong>Certificates of Deposit (CDs)</strong> lock in a guaranteed APY for a fixed term (typically 6 to 60 months) in exchange for early withdrawal penalties. <strong>High-Yield Savings Accounts (HYSAs)</strong> offer variable rates with full monthly liquidity and allow ongoing monthly additions.</p>
+      <div class="faq-item">
+        <h3>What is the difference between APR and APY?</h3>
+        <p>APY (Annual Percentage Yield) already includes the effect of compounding over one year, making it easy to compare bank offers accurately.</p>
+      </div>
+      <div class="related-links">
+        <a class="btn btn-secondary" href="compound-interest.html">Long-Term Compound Calculator</a>
+        <a class="btn btn-secondary" href="budget-50-30-20.html">50/30/20 &amp; Emergency Fund</a>
+        <a class="btn btn-secondary" href="take-home-pay.html">2026 Take-Home Tax Calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>QuickCalc US</h3>
+          <p style="margin:0;">Fast, private, browser-based U.S. financial and everyday math calculators with live SVG charts, CSV exports, and shareable links.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Income &amp; Tax</h3>
+          <ul>
+            <li><a href="take-home-pay.html">2026 Take-Home Pay</a></li>
+            <li><a href="hourly-to-salary.html">Hourly to Salary</a></li>
+            <li><a href="freelance-rate.html">Freelance Rate</a></li>
+            <li><a href="budget-50-30-20.html">50/30/20 Budget</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Housing, Loans &amp; Debt</h3>
+          <ul>
+            <li><a href="mortgage-calculator.html">Mortgage (PITI)</a></li>
+            <li><a href="rent-affordability.html">Rent Affordability</a></li>
+            <li><a href="auto-loan.html">Auto Loan Payment</a></li>
+            <li><a href="debt-payoff.html">Debt Payoff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Savings &amp; Everyday</h3>
+          <ul>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="cd-savings.html">CD &amp; HYSA Yield</a></li>
+            <li><a href="401k-retirement.html">401(k) Retirement</a></li>
+            <li><a href="scientific-calculator.html">Scientific Keypad</a></li>
+            <li><a href="tip-calculator.html">Tip &amp; Bill Split</a></li>
+            <li><a href="percentage-calculator.html">Percentage &amp; Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>QuickCalc US — CD &amp; HYSA Calculator</span>
+        <div class="footer-links">
+          <a href="index.html">App Hub</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/calculators.js"></script>
+</body>
+</html>

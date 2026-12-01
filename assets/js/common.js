@@ -467,10 +467,154 @@
         });
         actionRow.appendChild(printBtn);
       }
+
+      if (!document.getElementById("save-calc-btn")) {
+        const saveBtn = document.createElement("button");
+        saveBtn.id = "save-calc-btn";
+        saveBtn.type = "button";
+        saveBtn.className = "btn btn-secondary";
+        saveBtn.textContent = "Save Result";
+        saveBtn.addEventListener("click", () => {
+          const snap = getSnapshot ? getSnapshot() : null;
+          const label = snap
+            ? `${document.title.split("—")[0].trim()}: ${snap.primary}`
+            : latestSummary.slice(0, 56);
+          saveCalculationBookmark(label || "Saved Calculation", buildShareUrl());
+        });
+        actionRow.appendChild(saveBtn);
+      }
     }
 
     runRender();
     return runRender;
+  }
+
+  const SAVED_KEY = "quickcalc_saved";
+
+  function loadSavedBookmarks() {
+    try {
+      const items = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+      return Array.isArray(items) ? items : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCalculationBookmark(label, url) {
+    const items = loadSavedBookmarks().filter((item) => item && item.url !== url);
+    items.unshift({
+      id: Date.now(),
+      label: String(label).slice(0, 72),
+      url: String(url),
+    });
+    if (items.length > 10) items.pop();
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(items));
+    } catch (_) {}
+    renderSavedTray();
+    showToast("Saved to your local bookmarks!");
+  }
+
+  function renderSavedTray() {
+    if (typeof document === "undefined") return;
+    const mainEl = document.querySelector("main.container");
+    if (!mainEl) return;
+
+    const items = loadSavedBookmarks();
+    let tray = document.getElementById("saved-calcs-tray");
+    if (!items.length) {
+      if (tray) tray.remove();
+      return;
+    }
+
+    if (!tray) {
+      tray = document.createElement("section");
+      tray.id = "saved-calcs-tray";
+      tray.className = "saved-tray";
+      tray.setAttribute("aria-label", "Saved calculation bookmarks");
+      const adAnchor = document.getElementById("native-ad-slot");
+      if (adAnchor && adAnchor.parentNode && adAnchor.parentNode.insertBefore) {
+        adAnchor.parentNode.insertBefore(tray, adAnchor);
+      } else if (mainEl.appendChild) {
+        mainEl.appendChild(tray);
+      }
+    }
+
+    tray.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "saved-tray-head";
+    const h2 = document.createElement("h2");
+    h2.textContent = `Saved Calculations (${items.length})`;
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "preset-btn";
+    clearBtn.textContent = "Clear All";
+    clearBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(SAVED_KEY);
+      } catch (_) {}
+      renderSavedTray();
+      showToast("Cleared saved calculations");
+    });
+    head.appendChild(h2);
+    head.appendChild(clearBtn);
+
+    const chips = document.createElement("div");
+    chips.className = "saved-chips";
+    items.forEach((item, idx) => {
+      const chip = document.createElement("div");
+      chip.className = "saved-chip";
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.label;
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "saved-chip-remove";
+      rm.setAttribute("aria-label", "Remove saved calculation");
+      rm.textContent = "×";
+      rm.addEventListener("click", () => {
+        const next = loadSavedBookmarks().filter((_, i) => i !== idx);
+        try {
+          localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+        } catch (_) {}
+        renderSavedTray();
+      });
+      chip.appendChild(link);
+      chip.appendChild(rm);
+      chips.appendChild(chip);
+    });
+
+    tray.appendChild(head);
+    tray.appendChild(chips);
+  }
+
+  function initTableLoaders() {
+    if (typeof document === "undefined" || window.__quickCalcTableBound) return;
+    window.__quickCalcTableBound = true;
+    document.addEventListener("click", (e) => {
+      const row = e.target && e.target.closest ? e.target.closest("tr[data-load-json]") : null;
+      if (!row) return;
+      try {
+        const data = JSON.parse(row.dataset.loadJson || "{}");
+        Object.entries(data).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === "checkbox") {
+            el.checked = Boolean(val);
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          } else {
+            el.value = String(val);
+            const evName = el.tagName === "SELECT" ? "change" : "input";
+            el.dispatchEvent(new Event(evName, { bubbles: true }));
+          }
+        });
+        const layout = document.querySelector(".calc-layout");
+        if (layout && layout.scrollIntoView) {
+          layout.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        showToast(row.dataset.loadLabel || "Loaded preset into calculator!");
+      } catch (_) {}
+    });
   }
 
   const SPONSORED_PARTNER = {
@@ -578,6 +722,22 @@
     }
 
     renderSponsoredBanner();
+    renderSavedTray();
+    initTableLoaders();
+
+    if (!window.__quickCalcSlashSearchBound) {
+      window.__quickCalcSlashSearchBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        const searchEl = document.getElementById("tool-search");
+        if (searchEl) {
+          e.preventDefault();
+          searchEl.focus();
+        }
+      });
+    }
 
     if (
       typeof navigator !== "undefined" &&
